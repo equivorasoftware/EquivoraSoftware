@@ -63,6 +63,7 @@
       --light-bg: #f8fafc;
       --border-color: #eaeaea;
       --text-color: #4a5568;
+      --header-bg: #0f172a;
     }
 
     body {
@@ -76,100 +77,53 @@
       overflow-x: hidden;
       position: relative;
     }
+
     /* Typography & Hierarchy */
     .title { color: #1e1d28; font-size: 3.75rem; line-height: 1.17; margin: 0 0 1.5rem; }
-    .title-h1 { font-family: Signifier, serif; font-size: 25px; font-weight: 300; line-height: 1.25; margin: 0; }
+    .title-h1 { font-family: Signifier, serif; font-size: 21px; font-weight: 400; line-height: 1.28; margin: 0; }
     .title-h2 { font-size: 24px; font-weight: 300; line-height: 32px; margin: 0 0 32px; }
 
-    /* Responsive Styles */
     @media (min-width: 768px) {
-      .title-h2 { margin-bottom: 40px; }
+      .title-h1 { font-size: 24px; }
+      .title-h2 { margin-bottom: 36px; }
     }
     @media (min-width: 1280px) {
       html { font-size: 15px; }
-      .title-h1 { font-size: 56px; line-height: 1.1; }
+      .title-h1 { font-size: 30px; line-height: 1.22; }
       .title-h2 { font-size: 32px; line-height: 40px; }
     }
     @media (min-width: 1920px) {
-      .title-h1 { font-size: 72px; }
-      .title-h2 { font-size: 48px; line-height: 56px; }
-    }
-
-    /* Nav Links & Mobile Hamburger Styles */
-    .nav-links { display: flex; gap: 20px; list-style: none; margin: 0; padding: 0; align-items: center; }
-    .nav-links a { color: #f8fafc; text-decoration: none; font-size: 14px; font-weight: 500; cursor: pointer; transition: color 0.2s ease; }
-    .nav-links a:hover { color: #38bdf8; }
-
-    .mobile-menu-toggle {
-      display: none;
-      background: none;
-      border: none;
-      color: #f8fafc;
-      font-size: 1.5rem;
-      cursor: pointer;
-      padding: 8px;
-    }
-
-    @media (max-width: 900px) {
-      .mobile-menu-toggle { display: block; }
-      .nav-container {
-        position: absolute;
-        top: 100%;
-        left: 0;
-        width: 100%;
-        background: rgba(15, 23, 42, 0.98);
-        backdrop-filter: blur(12px);
-        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-        max-height: 0;
-        overflow: hidden;
-        transition: max-height 0.3s ease-in-out;
-      }
-      .nav-container.active {
-        max-height: 500px;
-      }
-      .nav-links {
-        flex-direction: column;
-        align-items: flex-start;
-        padding: 20px 24px;
-        gap: 16px;
-      }
-      .nav-links li { width: 100%; }
-      .nav-links a { display: block; width: 100%; font-size: 16px; padding: 6px 0; }
+      .title-h1 { font-size: 36px; line-height: 1.2; }
+      .title-h2 { font-size: 44px; line-height: 52px; }
     }
 
     /* Layout & Utilities */
     .container-n { margin-left: auto; margin-right: auto; max-width: 1280px; padding-left: 24px; padding-right: 24px; width: 100%; }
     .row { display: flex; }
-    .btn-n { align-items: center; border: none; border-radius: 48px; cursor: pointer; display: inline-flex; font-size: 14px; font-weight: 700; gap: 8px; line-height: 16px; padding: 14px 28px; text-decoration: none; user-select: none; white-space: nowrap; transition: all 0.2s ease; }
+    .btn-n { align-items: center; border: none; border-radius: 48px; cursor: pointer; display: inline-flex; font-size: 14px; font-weight: 700; gap: 8px; line-height: 16px; padding: 13px 24px; text-decoration: none; user-select: none; white-space: nowrap; transition: all 0.2s ease; }
     .btn-n--black { background-color: #0061ff; color: #fff; }
     .btn-n--black:hover { background-color: #0045e6; }
     .btn-n--white { background-color: #ffffff; color: #1e1d28; }
     .btn-n--white:hover { background-color: #f0f0f0; }
 
-    /* Nav Links */
-    .nav-links { display: flex; gap: 20px; list-style: none; margin: 0; padding: 0; align-items: center; }
-    .nav-links a { color: #f8fafc; text-decoration: none; font-size: 14px; font-weight: 500; cursor: pointer; transition: color 0.2s ease; }
-    .nav-links a:hover { color: #38bdf8; }
-
-
     /* Top Bar Utility Styles */
     .top-utility-bar {
-      background: rgba(15, 23, 42, 0.95);
+      background: rgba(10, 15, 29, 0.98);
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       color: #cbd5e1;
-      padding: 8px 0;
+      padding: 6px 0;
     }
     .top-utility-inner {
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 10px;
     }
     .contact-info-group {
       display: flex;
-      gap: 20px;
+      gap: 16px;
       align-items: center;
       flex-wrap: wrap;
     }
@@ -186,73 +140,187 @@
     }
     .social-icons-group {
       display: flex;
-      gap: 14px;
+      gap: 10px;
       align-items: center;
+      flex-wrap: wrap;
     }
     .social-icons-group a {
-      font-size: 1.1rem;
+      font-size: 1rem;
       text-decoration: none;
+      display: inline-flex;
+      align-items: center;
       transition: transform 0.2s ease;
     }
     .social-icons-group a:hover {
-      transform: scale(1.2);
+      transform: scale(1.15);
     }
 
-    /* Footer Styles */
-    .site-footer {
-      background: #090d16;
-      color: #94a3b8;
-      padding: 60px 0 30px;
-      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    /* Compact Header & Navigation */
+    .site-header {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      position: sticky;
+      top: 0;
+      background-color: var(--header-bg);
+      background: rgba(15, 23, 42, 0.95);
+      backdrop-filter: blur(12px);
+      z-index: 100;
     }
-    .footer-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 40px;
-      margin-bottom: 40px;
+    .header-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding-top: 6px;
+      padding-bottom: 6px;
+      min-height: 64px;
     }
-    .footer-col h4 {
+    .brand-logo {
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+      font-size: 1.4rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: opacity 0.2s ease;
+    }
+    .brand-logo:hover {
+      opacity: 0.92;
+    }
+    .brand-logo-equivora {
       color: #ffffff;
-      font-size: 1.1rem;
-      margin-bottom: 20px;
-      font-weight: 600;
     }
-    .footer-bottom {
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-      padding-top: 20px;
-      text-align: center;
-      font-size: 0.85rem;
-      color: #64748b;
+    .brand-logo-software {
+      color: #0061ff;
     }
 
-    /* Background Sections */
+    .brand-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      font-size: 1.4rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: opacity 0.2s ease;
+    }
+    .brand-logo-img {
+      height: 36px;
+      width: 36px;
+      object-fit: contain;
+      border-radius: 6px;
+      display: block;
+    }
+
+    .nav-container {
+      display: flex;
+      align-items: center;
+    }
+    .nav-links {
+      display: flex;
+      gap: 9px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      align-items: center;
+      flex-wrap: nowrap;
+    }
+    .nav-links a {
+      color: #f8fafc;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: color 0.2s ease;
+      white-space: nowrap;
+    }
+    .nav-links a:hover {
+      color: #38bdf8;
+    }
+    .nav-links a.nav-cta-btn {
+      padding: 6px 12px;
+      font-size: 12.5px;
+      margin-left: 2px;
+      background: linear-gradient(135deg, #0061ff, #38bdf8);
+      color: #ffffff;
+    }
+
+    .mobile-menu-toggle {
+      display: none;
+      background: none;
+      border: none;
+      color: #f8fafc;
+      font-size: 1.35rem;
+      cursor: pointer;
+      padding: 6px 8px;
+    }
+
+    @media (max-width: 1120px) {
+      .mobile-menu-toggle { display: inline-flex; align-items: center; justify-content: center; }
+      .nav-container {
+        display: block;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: rgba(15, 23, 42, 0.98);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.35s ease-in-out;
+      }
+      .nav-container.active {
+        max-height: 620px;
+      }
+      .nav-links {
+        flex-direction: column;
+        align-items: flex-start;
+        flex-wrap: wrap;
+        padding: 16px 24px;
+        gap: 10px;
+      }
+      .nav-links li { width: 100%; }
+      .nav-links a { display: block; width: 100%; font-size: 15px; padding: 6px 0; }
+      .nav-links a.nav-cta-btn { display: inline-flex; width: auto; padding: 10px 18px; margin-top: 4px; margin-left: 0; }
+    }
+
+    /* Hero Section & Compact Slide Deck */
     .hero-bg {
-      background: linear-gradient(135deg, rgba(15, 23, 42, 0.88), rgba(30, 27, 75, 0.85)), url('https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.9), rgba(30, 27, 75, 0.88)), url('https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
       color: #fff;
+      padding: 12px 0 64px;
     }
-
-    /* 40-Slide Showcase Carousel Styles */
     .hero-slider-wrapper {
       position: relative;
-      border-radius: 24px;
+      border-radius: 18px;
       overflow: hidden;
-      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6);
-      border: 3px solid rgba(56, 189, 248, 0.6);
-      margin-bottom: 36px;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.5);
+      border: 2px solid rgba(56, 189, 248, 0.45);
+      margin-bottom: 10px;
       background: #0f172a;
     }
     .hero-slide {
       display: none;
       position: relative;
-      height: 520px;
+      height: 430px;
       width: 100%;
+    }
+    @media (max-width: 768px) {
+      .hero-slide { height: 320px; }
+      .hero-slide-overlay { padding: 24px; }
+      .hero-slide-title { font-size: 1.65rem; }
+      .hero-slide-desc { font-size: 1rem; }
     }
     .hero-slide.active {
       display: block;
-      animation: fadeInSlide 0.8s ease-in-out;
+      animation: fadeInSlide 0.65s ease-in-out;
     }
     @keyframes fadeInSlide {
-      from { opacity: 0.3; transform: scale(1.03); }
+      from { opacity: 0.35; transform: scale(1.02); }
       to { opacity: 1; transform: scale(1); }
     }
     .hero-slide img {
@@ -264,65 +332,268 @@
     .hero-slide-overlay {
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg, rgba(15, 23, 42, 0.15) 0%, rgba(15, 23, 42, 0.9) 100%);
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.12) 0%, rgba(15, 23, 42, 0.9) 100%);
       display: flex;
       flex-direction: column;
       justify-content: flex-end;
-      padding: 48px;
+      padding: 36px 40px;
       text-align: left;
     }
     .hero-badge-tag {
       display: inline-block;
       background: linear-gradient(135deg, #0061ff, #38bdf8);
       color: #fff;
-      padding: 8px 18px;
-      border-radius: 30px;
-      font-size: 0.95rem;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 0.82rem;
       font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.1em;
-      margin-bottom: 14px;
-      box-shadow: 0 4px 20px rgba(0, 97, 255, 0.5);
+      letter-spacing: 0.08em;
+      margin-bottom: 10px;
+      box-shadow: 0 4px 16px rgba(0, 97, 255, 0.4);
       width: fit-content;
     }
     .hero-slide-title {
-      font-size: 2.75rem;
-      font-weight: 900;
+      font-size: 2.25rem;
+      font-weight: 800;
       color: #ffffff;
-      margin: 0 0 10px;
-      text-shadow: 0 3px 15px rgba(0,0,0,0.6);
+      margin: 0 0 8px;
+      text-shadow: 0 2px 12px rgba(0,0,0,0.55);
       letter-spacing: -0.01em;
     }
     .hero-slide-desc {
-      font-size: 1.25rem;
+      font-size: 1.1rem;
       color: #f1f5f9;
       margin: 0;
-      max-width: 850px;
-      text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+      max-width: 820px;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.45);
       font-weight: 500;
     }
     .slider-dots {
       display: flex;
       justify-content: center;
-      gap: 8px;
-      margin-top: 24px;
+      gap: 7px;
+      margin-top: 10px;
+      margin-bottom: 20px;
       flex-wrap: wrap;
-      padding: 0 16px;
+      padding: 0 12px;
     }
     .slider-dot {
-      width: 12px;
-      height: 12px;
+      appearance: none;
+      -webkit-appearance: none;
+      border: none;
+      padding: 0;
+      width: 9px;
+      height: 9px;
       border-radius: 50%;
-      background: rgba(255, 255, 255, 0.35);
+      background: rgba(255, 255, 255, 0.32);
       cursor: pointer;
-      transition: all 0.3s ease;
+      transition: all 0.25s ease;
     }
     .slider-dot.active {
       background: #38bdf8;
-      transform: scale(1.4);
-      box-shadow: 0 0 12px #38bdf8;
+      transform: scale(1.35);
+      box-shadow: 0 0 10px #38bdf8;
     }
 
+    /* Case Studies Section */
+    .case-studies-bg {
+      --cs-accent: #0061ff;
+      --cs-tint: rgba(0, 97, 255, 0.12);
+      --cs-soft: rgba(239, 246, 255, 0.9);
+      background:
+        radial-gradient(circle at 12% 14%, rgba(56, 189, 248, 0.28), transparent 36%),
+        radial-gradient(circle at 88% 20%, rgba(168, 85, 247, 0.24), transparent 38%),
+        radial-gradient(circle at 50% 88%, rgba(16, 185, 129, 0.22), transparent 42%),
+        linear-gradient(135deg, #e0f2fe 0%, #ede9fe 36%, #fce7f3 68%, #dcfce7 100%);
+      color: #0f172a;
+      position: relative;
+    }
+    .case-study-card {
+      background: linear-gradient(165deg, rgba(255, 255, 255, 0.98) 0%, var(--cs-soft, rgba(248, 250, 252, 0.94)) 100%);
+      border: 1px solid rgba(99, 102, 241, 0.22);
+      border-top: 4px solid var(--cs-accent, #0061ff);
+      border-radius: 14px;
+      padding: 0;
+      overflow: hidden;
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.08);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .case-study-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 34px rgba(15, 23, 42, 0.14);
+      border-color: var(--cs-accent, #0061ff);
+    }
+    .case-study-img {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+      display: block;
+      background-color: #e2e8f0;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.25);
+    }
+    .case-study-body {
+      padding: 22px 24px 12px;
+    }
+
+    /* 6-Color Palette Rotation */
+    .case-study-card:nth-child(6n + 1) { --cs-accent: #0061ff; --cs-tint: rgba(0, 97, 255, 0.13); --cs-soft: rgba(239, 246, 255, 0.92); }
+    .case-study-card:nth-child(6n + 2) { --cs-accent: #0891b2; --cs-tint: rgba(8, 145, 178, 0.14); --cs-soft: rgba(236, 254, 255, 0.92); }
+    .case-study-card:nth-child(6n + 3) { --cs-accent: #7c3aed; --cs-tint: rgba(124, 58, 237, 0.13); --cs-soft: rgba(245, 243, 255, 0.92); }
+    .case-study-card:nth-child(6n + 4) { --cs-accent: #059669; --cs-tint: rgba(5, 150, 105, 0.14); --cs-soft: rgba(236, 253, 245, 0.92); }
+    .case-study-card:nth-child(6n + 5) { --cs-accent: #d97706; --cs-tint: rgba(217, 119, 6, 0.14); --cs-soft: rgba(255, 251, 235, 0.94); }
+    .case-study-card:nth-child(6n + 6) { --cs-accent: #db2777; --cs-tint: rgba(219, 39, 119, 0.13); --cs-soft: rgba(253, 242, 248, 0.92); }
+
+    .case-study-metric {
+      display: inline-block;
+      background: var(--cs-tint, rgba(0, 97, 255, 0.12));
+      color: var(--cs-accent, #0061ff);
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 6px 12px;
+      border-radius: 20px;
+      margin-bottom: 12px;
+      width: fit-content;
+    }
+    .case-study-detail-list {
+      list-style: none;
+      margin: 0 0 14px;
+      padding: 10px 12px;
+      background: rgba(255, 255, 255, 0.85);
+      border-left: 3px solid var(--cs-accent, #0061ff);
+      border-radius: 6px;
+      font-size: 0.86rem;
+      color: #334155;
+    }
+    .case-study-detail-list li {
+      margin-bottom: 5px;
+      line-height: 1.45;
+    }
+    .case-study-detail-list li:last-child {
+      margin-bottom: 0;
+    }
+    .case-study-stats {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin: 14px 0 16px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(148, 163, 184, 0.28);
+    }
+    .case-study-stat-box {
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      border-radius: 10px;
+      padding: 12px;
+    }
+    .case-study-stat-value {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--cs-accent, #0061ff);
+      line-height: 1.2;
+    }
+    .case-study-stat-label {
+      font-size: 0.8rem;
+      color: #475569;
+      font-weight: 600;
+      margin-top: 4px;
+      line-height: 1.35;
+    }
+    .case-study-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: auto;
+      padding: 14px 24px 20px;
+      background: var(--cs-tint, rgba(0, 97, 255, 0.08));
+      border-top: 1px solid rgba(148, 163, 184, 0.22);
+    }
+    .case-study-footer a {
+      color: var(--cs-accent, #0061ff) !important;
+    }
+    .case-study-tag {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #334155;
+      background: rgba(255, 255, 255, 0.85);
+      padding: 4px 10px;
+      border-radius: 6px;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+    }
+
+    /* Footer Styles */
+    .site-footer {
+      background: #090d16;
+      color: #94a3b8;
+      padding: 64px 0 32px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 36px;
+      align-items: start;
+      margin-bottom: 44px;
+    }
+    .footer-col h4 {
+      color: #ffffff;
+      font-size: 1.05rem;
+      margin: 0 0 18px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+    .footer-links {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .footer-links a {
+      color: #94a3b8;
+      text-decoration: none;
+      font-size: 0.92rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: color 0.2s ease, transform 0.2s ease;
+    }
+    .footer-links a:hover {
+      color: #38bdf8;
+      transform: translateX(3px);
+    }
+    .footer-contact-item {
+      margin: 0 0 12px;
+      font-size: 0.92rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      color: #94a3b8;
+    }
+    .footer-contact-item i { margin-top: 4px; flex-shrink: 0; }
+    .footer-contact-item a {
+      color: #94a3b8;
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+    .footer-contact-item a:hover { color: #38bdf8; }
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 0.85rem;
+      color: #64748b;
+    }
 
     .about-bg {
       background: linear-gradient(135deg, rgba(238, 242, 255, 0.92), rgba(224, 231, 255, 0.95)), url('https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat fixed;
@@ -338,14 +609,210 @@
       color: #fff;
     }
 
-    .portal-bg {
-      background: linear-gradient(135deg, rgba(15, 23, 42, 0.96), rgba(30, 41, 59, 0.95)), url('https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
-      color: #fff;
+    .tech-stack-bg {
+      background: linear-gradient(135deg, #0f172a 0%, #172554 55%, #0f172a 100%);
+      color: #f8fafc;
     }
-
+    .tech-tabs {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+    .tech-tab {
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 999px;
+      padding: 10px 20px;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .tech-tab.bg-\[\#0050D5\] {
+      background-color: #0050D5;
+      color: #ffffff;
+      font-weight: 500;
+      border-color: #00A3F8;
+      box-shadow: 0 6px 18px rgba(0, 80, 213, 0.35);
+    }
+    .tech-tab.bg-\[\#383838\] {
+      background-color: #383838;
+      color: #e5e7eb;
+      font-weight: 400;
+    }
+    .tech-tab:hover {
+      transform: translateY(-1px);
+    }
+    .tech-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+    }
+    .tech-grid--interactive {
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 16px;
+      margin-bottom: 44px;
+    }
+    .tech-tile {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 20px;
+      text-align: center;
+      border-radius: 8px;
+      transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+    }
+    .tech-tile:hover {
+      transform: translateY(-3px);
+      border-color: rgba(0, 163, 248, 0.55);
+      background: rgba(255, 255, 255, 0.14);
+    }
+    .tech-tile-icon {
+      margin: 0 auto 12px;
+      height: 48px;
+      width: 48px;
+      border-radius: 10px;
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.45rem;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
+    }
+    .tech-tile-name {
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 500;
+      margin: 0;
+    }
+    @media (max-width: 767px) {
+      .tech-tile-name { font-size: 14px; }
+    }
+    @media (min-width: 768px) {
+      .tech-tile-name { font-size: 17px; }
+    }
+    .tech-category-card {
+      background: rgba(30, 41, 59, 0.78);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: 14px;
+      padding: 24px;
+      backdrop-filter: blur(8px);
+    }
+    .tech-category-card h3 {
+      color: #38bdf8;
+      margin: 0 0 14px;
+      font-size: 1.15rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .tech-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .tech-pill {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      color: #e2e8f0;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .tech-pill:hover {
+      border-color: rgba(56, 189, 248, 0.6);
+      transform: translateY(-1px);
+    }
 
     .stats-bg {
       background: linear-gradient(135deg, rgba(15, 23, 42, 0.92), rgba(88, 28, 135, 0.9)), url('https://images.unsplash.com/photo-1508739773434-c26b3d09e071?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+    }
+
+    /* Odometer Rolling Effect Styles */
+    .odometer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 24px;
+      align-items: stretch;
+    }
+    .odometer-stat-card {
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 16px;
+      padding: 28px 20px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+    .odometer-stat-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(56, 189, 248, 0.55);
+    }
+    .odometer-display {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 48px;
+      font-weight: 700;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.02em;
+    }
+    .odometer-display--compact {
+      font-size: 2.2rem;
+      line-height: 1.15;
+    }
+    .odometer-prefix {
+      margin-right: 4px;
+      line-height: 1.15em;
+    }
+    .odometer-digit-viewport {
+      position: relative;
+      height: 1.15em;
+      width: 0.62em;
+      overflow: hidden;
+      display: inline-block;
+    }
+    .odometer-digit-reel {
+      display: flex;
+      flex-direction: column;
+      transform: translateY(0%);
+      transition: transform 1.15s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+    .odometer-digit-reel span {
+      height: 1.15em;
+      line-height: 1.15em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .odometer-separator {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 0.3em;
+      height: 1.15em;
+      line-height: 1.15em;
+    }
+    .odometer-suffix {
+      margin-left: 3px;
+      line-height: 1.15em;
+    }
+    .odometer-label {
+      color: #e2e8f0;
+      margin-top: 10px;
+      font-size: 1rem;
+      font-weight: 500;
     }
 
     .contact-bg {
@@ -406,6 +873,7 @@
       display: flex;
       flex-direction: column;
       justify-content: center;
+      align-items: center;
     }
 
     /* Testimonial Cards & Images */
@@ -459,7 +927,7 @@
       transform: translateY(-4px);
       box-shadow: 0 12px 28px rgba(79, 70, 229, 0.18);
     }
-    .service-card-img {
+    .service-card-img, .service-image {
       width: 100%;
       height: 180px;
       object-fit: cover;
@@ -538,7 +1006,7 @@
       cursor: pointer;
       background: none;
       border: none;
-      padding: 0;
+      padding: 0 0 16px 16px;
       font-size: 0.95rem;
       text-align: left;
     }
@@ -584,8 +1052,6 @@
       font-size: 0.92rem;
       margin-bottom: 16px;
     }
-
-
 
     /* Interactive Accordion (FAQ) */
     .faq-accordion {
@@ -648,6 +1114,7 @@
       color: #54575e;
       line-height: 1.6;
     }
+
     /* Fortune 500 Partners Section Styles */
     .partners-section {
       background: rgba(15, 23, 42, 0.95);
@@ -699,92 +1166,19 @@
       margin: 0;
       text-align: center;
     }
-
-    /* Footer Styles */
-    .site-footer {
-      background: #090d16;
-      color: #94a3b8;
-      padding: 64px 0 32px;
-      border-top: 1px solid rgba(255, 255, 255, 0.1);
-    }
-    .footer-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 36px;
-      align-items: start;
-      margin-bottom: 44px;
-    }
-    .footer-col h4 {
-      color: #ffffff;
-      font-size: 1.05rem;
-      margin: 0 0 18px;
-      font-weight: 700;
-      letter-spacing: 0.02em;
-    }
-    .footer-links {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .footer-links a {
-      color: #94a3b8;
-      text-decoration: none;
-      font-size: 0.92rem;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      transition: color 0.2s ease, transform 0.2s ease;
-    }
-    .footer-links a:hover {
-      color: #38bdf8;
-      transform: translateX(3px);
-    }
-    .footer-contact-item {
-      margin: 0 0 12px;
-      font-size: 0.92rem;
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      color: #94a3b8;
-    }
-    .footer-contact-item i { margin-top: 4px; flex-shrink: 0; }
-    .footer-contact-item a {
-      color: #94a3b8;
-      text-decoration: none;
-      transition: color 0.2s ease;
-    }
-    .footer-contact-item a:hover { color: #38bdf8; }
-    .footer-bottom {
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-      padding-top: 24px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 16px;
-      font-size: 0.85rem;
-      color: #64748b;
-    }
-
-
   </style>
 </head>
 <body>
 
-<!-- TOP UTILITY BAR (Added on top of Home, About, Services, Showcase Impact, and Contact Us tabs) -->
+<!-- TOP UTILITY BAR -->
 <div class="top-utility-bar">
   <div class="container-n top-utility-inner">
-    <!-- Contact Details -->
     <div class="contact-info-group">
       <a href="mailto:info@equivorasoftware.com"><i class="fa-solid fa-envelope" style="color: #38bdf8;"></i> info@equivorasoftware.com</a>
       <a href="tel:5714842138"><i class="fa-solid fa-phone" style="color: #38bdf8;"></i> 571-484-2138</a>
     </div>
-    <!-- Connect With Us: Social Media Icons with Original Brand Colors -->
     <div class="social-icons-group">
-      <span style="font-size: 0.8rem; font-weight: 600; color: #94a3b8; margin-right: 4px;">Connect with Us:</span>
+      <span style="font-size: 0.78rem; font-weight: 600; color: #94a3b8; margin-right: 2px;">Connect with Us:</span>
       <a href="https://linkedin.com" target="_blank" aria-label="LinkedIn" title="LinkedIn"><i class="fa-brands fa-linkedin" style="color: #0a66c2;"></i></a>
       <a href="https://x.com" target="_blank" aria-label="X" title="X"><i class="fa-brands fa-x-twitter" style="color: #ffffff;"></i></a>
       <a href="https://spotify.com" target="_blank" aria-label="Spotify" title="Spotify"><i class="fa-brands fa-spotify" style="color: #1db954;"></i></a>
@@ -796,19 +1190,14 @@
   </div>
 </div>
 
-<!-- Header & Navigation -->
-<header class="header" style="border-bottom: 1px solid rgba(255, 255, 255, 0.1); position: sticky; top: 0; background: rgba(15, 23, 42, 0.85); backdrop-filter: blur(12px); z-index: 100;">
-  <div class="container-n row" style="justify-content: space-between; align-items: center; padding-top: 20px; padding-bottom: 20px;">
-    <div class="logo">
-      <a href="#" style="display: flex; align-items: center; text-decoration: none;">
-        <img src="img/images/logo3.png" alt="EquivoraSoftware Logo" style="height: 200px; width: auto; display: block;">
-      </a>
-    </div>
+<!-- COMPACT HEADER & NAVIGATION -->
+<header class="site-header">
+  <div class="container-n header-inner">
+    <a href="#" class="brand-logo" aria-label="EquivoraSoftware Home">
+      <img src="img/images/EquivoraSoftware Design.png" alt="EquivoraSoftware Logo" class="brand-logo-img">
+      <span><span class="brand-logo-equivora">Equivora</span><span class="brand-logo-software">Software</span></span>
+    </a>
 
-    <!-- Mobile Three-Line Menu Toggle Button -->
-    <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle Navigation Menu">
-      <i class="fa-solid fa-bars"></i>
-    </button>
 
     <nav class="nav-container" id="navContainer">
       <ul class="nav-links">
@@ -816,10 +1205,12 @@
         <li><a href="#about">About</a></li>
         <li><a href="#services">Services</a></li>
         <li><a href="#portfolio">Showcase</a></li>
+        <li><a href="#case-studies">Case Studies</a></li>
+        <li><a href="#tech-stack">Tech Stack</a></li>
         <li><a href="#stats">Impact</a></li>
         <li><a href="#partners">Partners</a></li>
         <li><a href="#faq">FAQ</a></li>
-        <li><a href="#contact" class="btn-n btn-n--black" style="padding: 8px 16px; background: linear-gradient(135deg, #0061ff, #38bdf8);">Contact Us</a></li>
+        <li><a href="#contact" class="btn-n nav-cta-btn">Contact Us</a></li>
       </ul>
     </nav>
   </div>
@@ -827,18 +1218,18 @@
 
 <main>
 
-  <!-- Hero Section with 40 Auto-Rotating Solution & Technology Slides -->
-  <section class="section hero-bg" style="padding: 80px 0 80px;">
-    <div class="container-n" style="max-width: 1150px; text-align: center;">
+  <!-- Hero Section with Compact Auto-Rotating Solution & Technology Slides -->
+  <section class="hero-bg">
+    <div class="container-n" style="max-width: 1160px; text-align: center;">
 
-      <!-- 40-Slide Auto Carousel Component -->
+      <!-- Auto Carousel Component -->
       <div class="hero-slider-wrapper" id="heroSlider">
 
         <!-- Slide 1 -->
         <div class="hero-slide active">
           <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=1400&q=80" alt="Cloud Architecture">
           <div class="hero-slide-overlay">
-            <span class="hero-badge-tag">Cloud Infrastructure &bull; </span>
+            <span class="hero-badge-tag">Cloud Infrastructure</span>
             <h2 class="hero-slide-title">Enterprise Cloud Architecture</h2>
             <p class="hero-slide-desc">Designing scalable, highly available, and secure cloud environments tailored for modern business operations.</p>
           </div>
@@ -848,7 +1239,7 @@
         <div class="hero-slide">
           <img src="https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=1400&q=80" alt="Microservices">
           <div class="hero-slide-overlay">
-            <span class="hero-badge-tag">Platform Engineering &bull; </span>
+            <span class="hero-badge-tag">Platform Engineering</span>
             <h2 class="hero-slide-title">Robust Microservices Platforms</h2>
             <p class="hero-slide-desc">Connecting global technology infrastructure with timeless structural reliability and modular design.</p>
           </div>
@@ -858,7 +1249,7 @@
         <div class="hero-slide">
           <img src="https://images.unsplash.com/photo-1534430480872-3498386e7856?auto=format&fit=crop&w=1400&q=80" alt="Digital Networks">
           <div class="hero-slide-overlay">
-            <span class="hero-badge-tag">Network Solutions &bull;</span>
+            <span class="hero-badge-tag">Network Solutions</span>
             <h2 class="hero-slide-title">High-Frequency Digital Networks</h2>
             <p class="hero-slide-desc">Powering high-speed data streams and cutting-edge urban connectivity with high-availability applications.</p>
           </div>
@@ -868,7 +1259,7 @@
         <div class="hero-slide">
           <img src="https://images.unsplash.com/photo-1506973035872-a4ec16b8e8d9?auto=format&fit=crop&w=1400&q=80" alt="Software Engineering">
           <div class="hero-slide-overlay">
-            <span class="hero-badge-tag">Custom Development &bull; </span>
+            <span class="hero-badge-tag">Custom Development</span>
             <h2 class="hero-slide-title">Intuitive Enterprise Software Interfaces</h2>
             <p class="hero-slide-desc">Bold creative design translated into robust software engineering solutions and seamless user experiences.</p>
           </div>
@@ -878,7 +1269,7 @@
         <div class="hero-slide">
           <img src="https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=1400&q=80" alt="Digital Transformation">
           <div class="hero-slide-overlay">
-            <span class="hero-badge-tag">Digital Transformation &bull; </span>
+            <span class="hero-badge-tag">Digital Transformation</span>
             <h2 class="hero-slide-title">Platform Development &amp; Harmony</h2>
             <p class="hero-slide-desc">Uncompromising attention to detail and structural integrity in digital transformation projects.</p>
           </div>
@@ -888,7 +1279,7 @@
         <div class="hero-slide">
           <img src="https://images.unsplash.com/photo-1525874684015-58379d421a52?auto=format&fit=crop&w=1400&q=80" alt="Fault Tolerance">
           <div class="hero-slide-overlay">
-            <span class="hero-badge-tag">System Reliability &bull;</span>
+            <span class="hero-badge-tag">System Reliability</span>
             <h2 class="hero-slide-title">Fault-Tolerant Enterprise Platforms</h2>
             <p class="hero-slide-desc">Building resilient digital architectures that withstand high transaction volumes and ensure continuous uptime.</p>
           </div>
@@ -914,12 +1305,11 @@
           </div>
         </div>
 
-
         <!-- Slide 9 -->
         <div class="hero-slide">
           <img src="https://images.unsplash.com/photo-1499856871958-5b9627545d1a?auto=format&fit=crop&w=1400&q=80" alt="Engineering Breakthroughs">
           <div class="hero-slide-overlay">
-            <span class="hero-badge-tag">Milestone Delivery &bull;</span>
+            <span class="hero-badge-tag">Milestone Delivery</span>
             <h2 class="hero-slide-title">Engineering Breakthroughs &amp; Milestones</h2>
             <p class="hero-slide-desc">Celebrating technical achievements and successful software deployments for our global client portfolio.</p>
           </div>
@@ -929,7 +1319,7 @@
         <div class="hero-slide">
           <img src="https://images.unsplash.com/photo-1549877452-9c387954fbc2?auto=format&fit=crop&w=1400&q=80" alt="UI/UX Design">
           <div class="hero-slide-overlay">
-            <span class="hero-badge-tag">User Experience &bull;</span>
+            <span class="hero-badge-tag">User Experience</span>
             <h2 class="hero-slide-title">Clean Aesthetics &amp; UI Design</h2>
             <p class="hero-slide-desc">Intuitive interface design optimized for modern enterprise cloud applications and SaaS platforms.</p>
           </div>
@@ -939,7 +1329,7 @@
         <div class="hero-slide">
           <img src="https://images.unsplash.com/photo-1501594907352-04cda38ebc29?auto=format&fit=crop&w=1400&q=80" alt="API Integration">
           <div class="hero-slide-overlay">
-            <span class="hero-badge-tag">API Connectivity &bull;</span>
+            <span class="hero-badge-tag">API Connectivity</span>
             <h2 class="hero-slide-title">Secure API Integrations</h2>
             <p class="hero-slide-desc">Bridging complex data streams with secure, high-speed API connectivity and modern software solutions.</p>
           </div>
@@ -949,7 +1339,7 @@
         <div class="hero-slide">
           <img src="https://images.unsplash.com/photo-1534430480872-3498386e7856?auto=format&fit=crop&w=1400&q=80" alt="FinTech Analytics">
           <div class="hero-slide-overlay">
-            <span class="hero-badge-tag">Financial Technology &bull; </span>
+            <span class="hero-badge-tag">Financial Technology</span>
             <h2 class="hero-slide-title">FinTech Analytics &amp; Reporting</h2>
             <p class="hero-slide-desc">Powering financial institutions and market leaders with custom business analytics dashboards.</p>
           </div>
@@ -959,7 +1349,7 @@
         <div class="hero-slide">
           <img src="https://images.unsplash.com/photo-1618588507085-c79565432917?auto=format&fit=crop&w=1400&q=80" alt="Data Security">
           <div class="hero-slide-overlay">
-            <span class="hero-badge-tag">Data Security &bull;</span>
+            <span class="hero-badge-tag">Data Security</span>
             <h2 class="hero-slide-title">Uncompromising Data Privacy</h2>
             <p class="hero-slide-desc">Empowering businesses with secure IT infrastructure, strict data governance, and complete privacy.</p>
           </div>
@@ -969,18 +1359,17 @@
         <div class="hero-slide">
           <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1400&q=80" alt="Data Analytics & BI">
           <div class="hero-slide-overlay">
-            <span class="hero-badge-tag"></span>
+            <span class="hero-badge-tag">Analytics &amp; BI</span>
             <h2 class="hero-slide-title">Data Analytics &amp; Business Intelligence</h2>
             <p class="hero-slide-desc">Transforming complex operational telemetry into real-time executive dashboards and actionable insights.</p>
           </div>
         </div>
 
-
         <!-- Slide 15 -->
         <div class="hero-slide">
           <img src="https://images.unsplash.com/photo-1518391846015-55a9cc003b25?auto=format&fit=crop&w=1400&q=80" alt="Security Standards">
           <div class="hero-slide-overlay">
-            <span class="hero-badge-tag">Compliance &bull; </span>
+            <span class="hero-badge-tag">Compliance</span>
             <h2 class="hero-slide-title">Rock-Solid Security Standards</h2>
             <p class="hero-slide-desc">Monumental software engineering built on stringent security principles and industry compliance frameworks.</p>
           </div>
@@ -990,7 +1379,7 @@
         <div class="hero-slide">
           <img src="https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=1400&q=80" alt="Predictive Analytics">
           <div class="hero-slide-overlay">
-            <span class="hero-badge-tag">Data Intelligence &bull; </span>
+            <span class="hero-badge-tag">Data Intelligence</span>
             <h2 class="hero-slide-title">Predictive Modeling &amp; Analytics</h2>
             <p class="hero-slide-desc">Deep data insights and enterprise machine learning intelligence crafted for modern executive decision-making.</p>
           </div>
@@ -1000,7 +1389,7 @@
         <div class="hero-slide">
           <img src="https://images.unsplash.com/photo-1543783207-ec64e4d95325?auto=format&fit=crop&w=1400&q=80" alt="Digital Governance">
           <div class="hero-slide-overlay">
-            <span class="hero-badge-tag">Digital Governance &bull;</span>
+            <span class="hero-badge-tag">Digital Governance</span>
             <h2 class="hero-slide-title">Audited Digital Governance Platforms</h2>
             <p class="hero-slide-desc">Compliant, secure, and fully audited digital management systems for enterprise contractors.</p>
           </div>
@@ -1010,7 +1399,7 @@
         <div class="hero-slide">
           <img src="https://images.unsplash.com/photo-1506157786151-b8491531f063?auto=format&fit=crop&w=1400&q=80" alt="High-Performance Apps">
           <div class="hero-slide-overlay">
-            <span class="hero-badge-tag">Performance &bull; </span>
+            <span class="hero-badge-tag">Performance</span>
             <h2 class="hero-slide-title">High-Performance Applications</h2>
             <p class="hero-slide-desc">Engaging digital experiences and responsive software systems designed to accelerate enterprise growth.</p>
           </div>
@@ -1020,7 +1409,7 @@
         <div class="hero-slide">
           <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1400&q=80" alt="Zero Downtime">
           <div class="hero-slide-overlay">
-            <span class="hero-badge-tag">High Availability &bull;</span>
+            <span class="hero-badge-tag">High Availability</span>
             <h2 class="hero-slide-title">Zero-Downtime Operations</h2>
             <p class="hero-slide-desc">High-availability web applications built to handle peak transaction volumes seamlessly.</p>
           </div>
@@ -1030,7 +1419,7 @@
         <div class="hero-slide">
           <img src="https://images.unsplash.com/photo-1485738422979-f5c462d49f74?auto=format&fit=crop&w=1400&q=80" alt="Cloud Migration">
           <div class="hero-slide-overlay">
-            <span class="hero-badge-tag">Cloud Migration &bull;</span>
+            <span class="hero-badge-tag">Cloud Migration</span>
             <h2 class="hero-slide-title">Legacy System Migration</h2>
             <p class="hero-slide-desc">Connecting legacy databases with modern microservices architectures and smooth cloud transitions.</p>
           </div>
@@ -1040,7 +1429,7 @@
         <div class="hero-slide">
           <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=1400&q=80" alt="Sprint Planning">
           <div class="hero-slide-overlay">
-            <span class="hero-badge-tag">Agile Methodology &bull; </span>
+            <span class="hero-badge-tag">Agile Methodology</span>
             <h2 class="hero-slide-title">Agile Sprint Planning &amp; Roadmaps</h2>
             <p class="hero-slide-desc">Collaborative cross-functional engineering pods aligning deliverables for rapid time-to-market.</p>
           </div>
@@ -1050,7 +1439,7 @@
         <div class="hero-slide">
           <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1400&q=80" alt="Scrum Standup">
           <div class="hero-slide-overlay">
-            <span class="hero-badge-tag">Project Management &bull;</span>
+            <span class="hero-badge-tag">Project Management</span>
             <h2 class="hero-slide-title">Daily Standups &amp; Blocker Resolution</h2>
             <p class="hero-slide-desc">Proactive communication and agile project management ensuring consistent milestone delivery.</p>
           </div>
@@ -1060,7 +1449,7 @@
         <div class="hero-slide">
           <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1400&q=80" alt="Retrospectives">
           <div class="hero-slide-overlay">
-            <span class="hero-badge-tag">Continuous Improvement &bull;</span>
+            <span class="hero-badge-tag">Continuous Improvement</span>
             <h2 class="hero-slide-title">Workflow Optimization &amp; Retrospectives</h2>
             <p class="hero-slide-desc">Iterative process refinement and high engineering standards maintained across every client project.</p>
           </div>
@@ -1070,7 +1459,7 @@
         <div class="hero-slide">
           <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=1400&q=80" alt="Code Review">
           <div class="hero-slide-overlay">
-            <span class="hero-badge-tag">Quality Assurance &bull;</span>
+            <span class="hero-badge-tag">Quality Assurance</span>
             <h2 class="hero-slide-title">Technical Architecture &amp; Code Review</h2>
             <p class="hero-slide-desc">Rigorous peer reviews, security audits, and automated testing before any production deployment.</p>
           </div>
@@ -1080,7 +1469,7 @@
         <div class="hero-slide">
           <img src="https://images.unsplash.com/photo-1543269865-cbf427effbad?auto=format&fit=crop&w=1400&q=80" alt="Sprint Demo">
           <div class="hero-slide-overlay">
-            <span class="hero-badge-tag">Stakeholder Alignment &bull;</span>
+            <span class="hero-badge-tag">Stakeholder Alignment</span>
             <h2 class="hero-slide-title">Sprint Demos &amp; Milestone Reviews</h2>
             <p class="hero-slide-desc">Transparent milestone demonstrations with key enterprise stakeholders to guarantee complete alignment.</p>
           </div>
@@ -1096,12 +1485,11 @@
           </div>
         </div>
 
-
         <!-- Slide 27 -->
         <div class="hero-slide">
           <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1400&q=80" alt="Streamlined Operations">
           <div class="hero-slide-overlay">
-            <span class="hero-badge-tag">Digital Operations &bull;</span>
+            <span class="hero-badge-tag">Digital Operations</span>
             <h2 class="hero-slide-title">Frictionless Digital Operations</h2>
             <p class="hero-slide-desc">Smooth user experiences and streamlined digital workflows optimized for business efficiency.</p>
           </div>
@@ -1111,7 +1499,7 @@
         <div class="hero-slide">
           <img src="https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1400&q=80" alt="Ecosystems">
           <div class="hero-slide-overlay">
-            <span class="hero-badge-tag">System Integration &bull;</span>
+            <span class="hero-badge-tag">System Integration</span>
             <h2 class="hero-slide-title">Interconnected IT Ecosystems</h2>
             <p class="hero-slide-desc">Integrated microservices and robust software platforms working in perfect operational harmony.</p>
           </div>
@@ -1121,7 +1509,7 @@
         <div class="hero-slide">
           <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=1400&q=80" alt="Digital Growth">
           <div class="hero-slide-overlay">
-            <span class="hero-badge-tag">Business Growth &bull;</span>
+            <span class="hero-badge-tag">Business Growth</span>
             <h2 class="hero-slide-title">Transformative Digital Growth</h2>
             <p class="hero-slide-desc">Innovative technology strategies and high-impact IT solutions powering business expansion.</p>
           </div>
@@ -1131,7 +1519,7 @@
         <div class="hero-slide">
           <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1400&q=80" alt="Peak Performance">
           <div class="hero-slide-overlay">
-            <span class="hero-badge-tag">Performance Tuning &bull;</span>
+            <span class="hero-badge-tag">Performance Tuning</span>
             <h2 class="hero-slide-title">Peak System Performance</h2>
             <p class="hero-slide-desc">Achieving maximum system efficiency with high-throughput cloud architectures and automated workflows.</p>
           </div>
@@ -1141,7 +1529,7 @@
         <div class="hero-slide">
           <img src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=1400&q=80" alt="Executive Strategy">
           <div class="hero-slide-overlay">
-            <span class="hero-badge-tag">Professional Services &bull;</span>
+            <span class="hero-badge-tag">Professional Services</span>
             <h2 class="hero-slide-title">Executive Strategy &amp; Innovation</h2>
             <p class="hero-slide-desc">Strategic technology advisory tailored for forward-thinking leadership teams.</p>
           </div>
@@ -1151,7 +1539,7 @@
         <div class="hero-slide">
           <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=1400&q=80" alt="Engineering Excellence">
           <div class="hero-slide-overlay">
-            <span class="hero-badge-tag">Professional Services &bull;</span>
+            <span class="hero-badge-tag">Professional Services</span>
             <h2 class="hero-slide-title">Engineering Excellence in Action</h2>
             <p class="hero-slide-desc">Dedicated technical experts committed to your long-term system reliability and success.</p>
           </div>
@@ -1161,7 +1549,7 @@
         <div class="hero-slide">
           <img src="https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=1400&q=80" alt="Business Intelligence">
           <div class="hero-slide-overlay">
-            <span class="hero-badge-tag">Professional Services &bull;</span>
+            <span class="hero-badge-tag">Professional Services</span>
             <h2 class="hero-slide-title">Advanced Data Insights &amp; BI</h2>
             <p class="hero-slide-desc">Turning complex operational data into clear, actionable business intelligence.</p>
           </div>
@@ -1171,7 +1559,7 @@
         <div class="hero-slide">
           <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1400&q=80" alt="Full-Stack Development">
           <div class="hero-slide-overlay">
-            <span class="hero-badge-tag">Professional Services &bull;</span>
+            <span class="hero-badge-tag">Professional Services</span>
             <h2 class="hero-slide-title">Full-Stack Development</h2>
             <p class="hero-slide-desc">Robust, scalable, and secure software solutions engineered for modern enterprises.</p>
           </div>
@@ -1181,7 +1569,7 @@
         <div class="hero-slide">
           <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1400&q=80" alt="Digital Transformation">
           <div class="hero-slide-overlay">
-            <span class="hero-badge-tag">Professional Services &bull;</span>
+            <span class="hero-badge-tag">Professional Services</span>
             <h2 class="hero-slide-title">Enterprise Digital Transformation</h2>
             <p class="hero-slide-desc">Modernizing legacy systems to drive operational efficiency, agility, and revenue growth.</p>
           </div>
@@ -1191,7 +1579,7 @@
         <div class="hero-slide">
           <img src="https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&fit=crop&w=1400&q=80" alt="Client Partnership">
           <div class="hero-slide-overlay">
-            <span class="hero-badge-tag">Client Meetings &bull;</span>
+            <span class="hero-badge-tag">Client Meetings</span>
             <h2 class="hero-slide-title">Strategic Client Partnerships</h2>
             <p class="hero-slide-desc">Building lasting relationships founded on transparency, trust, and exceptional software delivery.</p>
           </div>
@@ -1201,7 +1589,7 @@
         <div class="hero-slide">
           <img src="https://images.unsplash.com/photo-1542744094-24638eff58bb?auto=format&fit=crop&w=1400&q=80" alt="Executive Briefing">
           <div class="hero-slide-overlay">
-            <span class="hero-badge-tag">Client Meetings &bull;</span>
+            <span class="hero-badge-tag">Client Meetings</span>
             <h2 class="hero-slide-title">Executive Project Briefings</h2>
             <p class="hero-slide-desc">Aligning technology milestones directly with executive business objectives and KPIs.</p>
           </div>
@@ -1211,7 +1599,7 @@
         <div class="hero-slide">
           <img src="https://images.unsplash.com/photo-1531538606174-0f90ff5dce83?auto=format&fit=crop&w=1400&q=80" alt="Solution Design">
           <div class="hero-slide-overlay">
-            <span class="hero-badge-tag">Client Meetings &bull;</span>
+            <span class="hero-badge-tag">Client Meetings</span>
             <h2 class="hero-slide-title">Collaborative Solution Design</h2>
             <p class="hero-slide-desc">Working hand-in-hand with technical leads and stakeholders to architect future-proof software.</p>
           </div>
@@ -1221,7 +1609,7 @@
         <div class="hero-slide">
           <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=1400&q=80" alt="Launch Sync">
           <div class="hero-slide-overlay">
-            <span class="hero-badge-tag">Client Meetings &bull;</span>
+            <span class="hero-badge-tag">Client Meetings</span>
             <h2 class="hero-slide-title">Milestone Reviews &amp; Launch Syncs</h2>
             <p class="hero-slide-desc">Ensuring flawless execution and seamless go-live deployments for all enterprise platforms.</p>
           </div>
@@ -1231,13 +1619,13 @@
         <div class="hero-slide">
           <img src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=1400&q=80" alt="Client Support">
           <div class="hero-slide-overlay">
-            <span class="hero-badge-tag">Client Meetings &bull;</span>
+            <span class="hero-badge-tag">Client Meetings</span>
             <h2 class="hero-slide-title">Ongoing Client Success &amp; Support</h2>
             <p class="hero-slide-desc">Dedicated 24/7 technical support and continuous platform optimization delivered by EquivoraSoftware.</p>
           </div>
         </div>
 
-        <!--  Slide 41 -->
+        <!-- Slide 41 -->
         <div class="hero-slide">
           <img src="https://images.unsplash.com/photo-1512758017271-d7b84c2113f1?auto=format&fit=crop&w=1400&q=80" alt="Legacy Modernization">
           <div class="hero-slide-overlay">
@@ -1251,7 +1639,7 @@
         <div class="hero-slide">
           <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1400&q=80" alt="DevOps & CI/CD Pipelines">
           <div class="hero-slide-overlay">
-            <span class="hero-badge-tag"></span>
+            <span class="hero-badge-tag">DevOps &amp; CI/CD</span>
             <h2 class="hero-slide-title">DevOps &amp; Automated CI/CD Pipelines</h2>
             <p class="hero-slide-desc">Accelerating release cycles with automated containerization, Kubernetes orchestration, and robust testing suites.</p>
           </div>
@@ -1268,70 +1656,21 @@
         </div>
       </div>
 
-      <!-- Slider Dots Indicator (No Slide Numbers) -->
+      <!-- Slider Dots Indicator -->
       <div class="slider-dots" id="sliderDots"></div>
 
       <!-- Hero Call To Action Content -->
-      <h1 class="title-h1" style="color: #fff; text-shadow: 0 2px 10px rgba(0,0,0,0.3); margin-top: 32px;">IT Services, Software Development &amp; Platform Solutions for Connecticut Businesses</h1>
-      <p class="description" style="font-size: 1.05rem; color: #f1f5f9; margin: 20px 0 32px;">
+      <h1 class="title-h1" style="color: #fff; text-shadow: 0 2px 10px rgba(0,0,0,0.3); margin-top: 8px;">IT Services, Software Development &amp; Platform Solutions for Connecticut Businesses</h1>
+      <p class="description" style="font-size: 1.02rem; color: #f1f5f9; margin: 14px auto 24px; max-width: 960px;">
         Local IT support services, custom software development services, artificial intelligence, machine learning, data analytics, automation services, digital modeling, platform services, migration services, disaster recovery, and backup services—delivered by a Connecticut team focused on reliable IT operations and scalable IT infrastructure.
       </p>
-      <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
+      <div style="display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;">
         <a href="#contact" class="btn-n btn-n--black" style="box-shadow: 0 4px 14px rgba(0, 97, 255, 0.4);">Schedule a Free IT &amp; Software Assessment</a>
         <a href="#services" class="btn-n btn-n--white" style="box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);">Explore Our Full Range of Services</a>
       </div>
 
     </div>
   </section>
-
-  <!-- JavaScript for 40-Slide Auto Carousel and Interactions -->
-  <script>
-    document.addEventListener("DOMContentLoaded", () => {
-      // 40-Slide Carousel Logic
-      const slides = document.querySelectorAll(".hero-slide");
-      const dotsContainer = document.getElementById("sliderDots");
-      let currentSlide = 0;
-      let slideInterval;
-
-      if (slides.length > 0 && dotsContainer) {
-        // Create dots dynamically without numbers
-        slides.forEach((_, index) => {
-          const dot = document.createElement("div");
-          dot.classList.add("slider-dot");
-          if (index === 0) dot.classList.add("active");
-          dot.addEventListener("click", () => {
-            goToSlide(index);
-            resetInterval();
-          });
-          dotsContainer.appendChild(dot);
-        });
-
-        const dots = document.querySelectorAll(".slider-dot");
-
-        function goToSlide(n) {
-          slides[currentSlide].classList.remove("active");
-          dots[currentSlide].classList.remove("active");
-          currentSlide = (n + slides.length) % slides.length;
-          slides[currentSlide].classList.add("active");
-          dots[currentSlide].classList.add("active");
-        }
-
-        function nextSlide() {
-          goToSlide(currentSlide + 1);
-        }
-
-        function resetInterval() {
-          clearInterval(slideInterval);
-          slideInterval = setInterval(nextSlide, 5000); // 5 seconds interval
-        }
-
-        // Initialize auto-rotation every 5 seconds
-        slideInterval = setInterval(nextSlide, 5000);
-      }
-    });
-  </script>
-
-
 
   <!-- About Us Section -->
   <section id="about" class="about-bg" style="padding: 80px 0;">
@@ -1361,7 +1700,7 @@
       <div style="background: linear-gradient(135deg, #0f172a, #1e293b); color: #fff; padding: 40px; border-radius: 16px; text-align: center; margin-bottom: 48px; box-shadow: 0 10px 30px rgba(0,0,0,0.15);">
         <h3 style="color: #38bdf8; font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.08em; margin-top: 0;">Our Mission Statement</h3>
         <blockquote style="font-size: 1.35rem; font-style: italic; font-weight: 300; margin: 0; line-height: 1.6;">
-          "Local IT support services + advanced software solutions, artificial intelligence, and automation—built for Connecticut companies."
+          "Empowering Connecticut businesses with local IT support, advanced software solutions, artificial intelligence, and automation."
         </blockquote>
       </div>
 
@@ -1419,7 +1758,7 @@
 
       </div>
 
-      <!-- Achievements Showcase -->
+      <!-- Achievements Showcase with Odometer Effect -->
       <div style="background: linear-gradient(135deg, rgba(255,255,255,0.92), rgba(224, 231, 255, 0.85)); border-radius: 16px; padding: 36px 24px; border: 1px solid rgba(99, 102, 241, 0.3); box-shadow: 0 8px 20px rgba(0,0,0,0.05);">
         <h3 style="text-align: center; margin-top: 0; color: #0f172a; margin-bottom: 28px; font-size: 1.4rem;">Proven Achievements &amp; Track Record</h3>
 
@@ -1427,7 +1766,14 @@
           <div class="achievement-card">
             <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=500&q=80" alt="Software Projects Delivered" loading="lazy">
             <div class="achievement-card-body">
-              <div style="font-size: 2.2rem; font-weight: 700; color: #0061ff;">150+</div>
+              <div
+                class="odometer-display odometer-display--compact"
+                style="color: #0061ff;"
+                data-odometer-target="150"
+                data-odometer-decimals="0"
+                data-odometer-suffix="+"
+                aria-label="150+ Custom Systems Built"
+              >150+</div>
               <div style="font-size: 0.9rem; color: #334155; font-weight: 600; margin-top: 4px;">Custom Systems Built</div>
             </div>
           </div>
@@ -1435,7 +1781,14 @@
           <div class="achievement-card">
             <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=500&q=80" alt="Sprint Delivery Timelines" loading="lazy">
             <div class="achievement-card-body">
-              <div style="font-size: 2.2rem; font-weight: 700; color: #0061ff;">98%</div>
+              <div
+                class="odometer-display odometer-display--compact"
+                style="color: #0061ff;"
+                data-odometer-target="98"
+                data-odometer-decimals="0"
+                data-odometer-suffix="%"
+                aria-label="98% On-Time Sprint Completion"
+              >98%</div>
               <div style="font-size: 0.9rem; color: #334155; font-weight: 600; margin-top: 4px;">On-Time Sprint Completion</div>
             </div>
           </div>
@@ -1443,7 +1796,14 @@
           <div class="achievement-card">
             <img src="https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=500&q=80" alt="ISO 27001 Security Standard" loading="lazy">
             <div class="achievement-card-body">
-              <div style="font-size: 2.2rem; font-weight: 700; color: #0061ff;">ISO 27001</div>
+              <div
+                class="odometer-display odometer-display--compact"
+                style="color: #0061ff;"
+                data-odometer-prefix="ISO "
+                data-odometer-target="27001"
+                data-odometer-decimals="0"
+                aria-label="ISO 27001 Certified Compliance"
+              >ISO 27001</div>
               <div style="font-size: 0.9rem; color: #334155; font-weight: 600; margin-top: 4px;">Certified Compliance</div>
             </div>
           </div>
@@ -1451,7 +1811,14 @@
           <div class="achievement-card">
             <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=500&q=80" alt="Cloud Infrastructure Efficiency" loading="lazy">
             <div class="achievement-card-body">
-              <div style="font-size: 2.2rem; font-weight: 700; color: #0061ff;">35% Avg.</div>
+              <div
+                class="odometer-display odometer-display--compact"
+                style="color: #0061ff;"
+                data-odometer-target="35"
+                data-odometer-decimals="0"
+                data-odometer-suffix="% Avg."
+                aria-label="35% Avg. Infrastructure Cost Savings"
+              >35% Avg.</div>
               <div style="font-size: 0.9rem; color: #334155; font-weight: 600; margin-top: 4px;">Infrastructure Cost Savings</div>
             </div>
           </div>
@@ -1589,9 +1956,9 @@
         <!-- 1. AI Lead Generation Systems -->
         <div class="service-card">
           <img src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=600&q=80" alt="AI Lead Generation Systems" class="service-image">
-          <div>
-            <h3>AI Lead Generation Systems</h3>
-            <p>Fully automated, AI-powered lead generation engines for high-value service industries (Real Estate, Mortgage, Law, Medical, Home Services) to attract and qualify prospects.</p>
+          <div style="padding: 20px 24px 0;">
+            <h3 style="margin-top: 0;">AI Lead Generation Systems</h3>
+            <p style="color: #4b5563; margin: 0;">Fully automated, AI-powered lead generation engines for high-value service industries (Real Estate, Mortgage, Law, Medical, Home Services) to attract and qualify prospects.</p>
 
             <div class="service-details-drawer" style="display: none;">
               <p><strong>Why Profitable:</strong> High customer lifetime value makes qualified leads extremely valuable, reducing acquisition costs while increasing conversion rates.</p>
@@ -1606,15 +1973,15 @@
               <p><em>Example: AI appointment engine increasing sales efficiency by 40–70%.</em></p>
             </div>
           </div>
-          <button class="explore-details-btn">Explore Details &rarr;</button>
+          <button type="button" class="explore-details-btn">Explore Details &rarr;</button>
         </div>
 
         <!-- 2. AI Chatbot & Support Automation -->
         <div class="service-card">
           <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=600&q=80" alt="AI Chatbot & Support Automation" class="service-image">
-          <div>
-            <h3>AI Chatbot & Support Automation</h3>
-            <p>Intelligent AI chatbots transforming customer support and sales operations with instant, accurate responses across all digital touchpoints.</p>
+          <div style="padding: 20px 24px 0;">
+            <h3 style="margin-top: 0;">AI Chatbot &amp; Support Automation</h3>
+            <p style="color: #4b5563; margin: 0;">Intelligent AI chatbots transforming customer support and sales operations with instant, accurate responses across all digital touchpoints.</p>
 
             <div class="service-details-drawer" style="display: none;">
               <p><strong>Why Profitable:</strong> Replaces manual support tasks to save thousands per month, improving response times and boosting inbound lead conversions.</p>
@@ -1628,15 +1995,15 @@
               </ul>
             </div>
           </div>
-          <button class="explore-details-btn">Explore Details &rarr;</button>
+          <button type="button" class="explore-details-btn">Explore Details &rarr;</button>
         </div>
 
         <!-- 3. AI Sales Funnel Optimization -->
         <div class="service-card">
           <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=600&q=80" alt="AI Sales Funnel Optimization" class="service-image">
-          <div>
-            <h3>AI Sales Funnel Optimization</h3>
-            <p>Advanced AI tools to optimize every stage of your sales funnel—from ad targeting to landing page performance—for maximum conversion efficiency.</p>
+          <div style="padding: 20px 24px 0;">
+            <h3 style="margin-top: 0;">AI Sales Funnel Optimization</h3>
+            <p style="color: #4b5563; margin: 0;">Advanced AI tools to optimize every stage of your sales funnel—from ad targeting to landing page performance—for maximum conversion efficiency.</p>
 
             <div class="service-details-drawer" style="display: none;">
               <p><strong>Why Profitable:</strong> Even small conversion rate improvements generate significant financial returns, driving strong demand for CRO.</p>
@@ -1650,15 +2017,15 @@
               </ul>
             </div>
           </div>
-          <button class="explore-details-btn">Explore Details &rarr;</button>
+          <button type="button" class="explore-details-btn">Explore Details &rarr;</button>
         </div>
 
         <!-- 4. AI Content Automation -->
         <div class="service-card">
           <img src="https://images.unsplash.com/photo-1542744094-24638eff58bb?auto=format&fit=crop&w=600&q=80" alt="AI Content Automation" class="service-image">
-          <div>
-            <h3>AI Content Automation</h3>
-            <p>AI-powered content engines producing high-quality, on-brand social media content, blog posts, video scripts, and product descriptions at scale.</p>
+          <div style="padding: 20px 24px 0;">
+            <h3 style="margin-top: 0;">AI Content Automation</h3>
+            <p style="color: #4b5563; margin: 0;">AI-powered content engines producing high-quality, on-brand social media content, blog posts, video scripts, and product descriptions at scale.</p>
 
             <div class="service-details-drawer" style="display: none;">
               <p><strong>Why Profitable:</strong> Brands need volume, consistency, and speed; automated content production slashes costs while boosting output.</p>
@@ -1672,15 +2039,15 @@
               </ul>
             </div>
           </div>
-          <button class="explore-details-btn">Explore Details &rarr;</button>
+          <button type="button" class="explore-details-btn">Explore Details &rarr;</button>
         </div>
 
         <!-- 5. AI Workflow Automation -->
         <div class="service-card">
           <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=600&q=80" alt="AI Workflow Automation" class="service-image">
-          <div>
-            <h3>AI Workflow Automation</h3>
-            <p>Intelligent automation eliminating repetitive small business tasks like invoicing, scheduling, CRM updates, and inventory tracking.</p>
+          <div style="padding: 20px 24px 0;">
+            <h3 style="margin-top: 0;">AI Workflow Automation</h3>
+            <p style="color: #4b5563; margin: 0;">Intelligent automation eliminating repetitive small business tasks like invoicing, scheduling, CRM updates, and inventory tracking.</p>
 
             <div class="service-details-drawer" style="display: none;">
               <p><strong>Why Profitable:</strong> Reduces labor costs, eliminates manual errors, and frees up internal teams to focus on growth initiatives.</p>
@@ -1693,15 +2060,15 @@
               </ul>
             </div>
           </div>
-          <button class="explore-details-btn">Explore Details &rarr;</button>
+          <button type="button" class="explore-details-btn">Explore Details &rarr;</button>
         </div>
 
         <!-- 6. AI Analytics & Reporting Automation -->
         <div class="service-card">
           <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=600&q=80" alt="AI Analytics & Reporting" class="service-image">
-          <div>
-            <h3>AI Analytics & Reporting</h3>
-            <p>Intelligent dashboards automatically collecting, analyzing, and visualizing business data to deliver actionable insights without manual reporting.</p>
+          <div style="padding: 20px 24px 0;">
+            <h3 style="margin-top: 0;">AI Analytics &amp; Reporting</h3>
+            <p style="color: #4b5563; margin: 0;">Intelligent dashboards automatically collecting, analyzing, and visualizing business data to deliver actionable insights without manual reporting.</p>
 
             <div class="service-details-drawer" style="display: none;">
               <p><strong>Why Profitable:</strong> Replaces slow, manual reporting with real-time visibility for superior executive decision-making.</p>
@@ -1714,15 +2081,15 @@
               </ul>
             </div>
           </div>
-          <button class="explore-details-btn">Explore Details &rarr;</button>
+          <button type="button" class="explore-details-btn">Explore Details &rarr;</button>
         </div>
 
         <!-- 7. AI Ads Management & Targeting -->
         <div class="service-card">
           <img src="https://images.unsplash.com/photo-1432888498266-38ffec3eaf0a?auto=format&fit=crop&w=600&q=80" alt="AI Ads Management" class="service-image">
-          <div>
-            <h3>AI Ads Management</h3>
-            <p>AI-driven campaigns maximizing ROAS, minimizing wasted ad spend, and automating creative testing across digital ad networks.</p>
+          <div style="padding: 20px 24px 0;">
+            <h3 style="margin-top: 0;">AI Ads Management</h3>
+            <p style="color: #4b5563; margin: 0;">AI-driven campaigns maximizing ROAS, minimizing wasted ad spend, and automating creative testing across digital ad networks.</p>
 
             <div class="service-details-drawer" style="display: none;">
               <p><strong>Why Profitable:</strong> Paid ads are a major expense; AI optimization drastically cuts waste and drives top-tier campaign performance.</p>
@@ -1735,15 +2102,15 @@
               </ul>
             </div>
           </div>
-          <button class="explore-details-btn">Explore Details &rarr;</button>
+          <button type="button" class="explore-details-btn">Explore Details &rarr;</button>
         </div>
 
         <!-- 8. AI Email Marketing Automation -->
         <div class="service-card">
           <img src="https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=600&q=80" alt="AI Email Marketing Automation" class="service-image">
-          <div>
-            <h3>AI Email Marketing Automation</h3>
-            <p>Intelligent email funnels featuring behavioral segmentation, personalized messaging, and automated nurture sequences with peak ROI.</p>
+          <div style="padding: 20px 24px 0;">
+            <h3 style="margin-top: 0;">AI Email Marketing Automation</h3>
+            <p style="color: #4b5563; margin: 0;">Intelligent email funnels featuring behavioral segmentation, personalized messaging, and automated nurture sequences with peak ROI.</p>
 
             <div class="service-details-drawer" style="display: none;">
               <p><strong>Why Profitable:</strong> Email remains the highest ROI channel; AI personalization significantly increases engagement and conversions.</p>
@@ -1756,56 +2123,54 @@
               </ul>
             </div>
           </div>
-          <button class="explore-details-btn">Explore Details &rarr;</button>
+          <button type="button" class="explore-details-btn">Explore Details &rarr;</button>
         </div>
 
         <!-- 9. AI Automation for HR & Recruiting -->
         <div class="service-card">
           <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=600&q=80" alt="AI Automation for HR & Recruiting" class="service-image">
-          <div>
-            <h3>AI Automation for HR & Recruiting</h3>
-            <p>Smart pipelines streamlining resume screening, candidate ranking, interview scheduling bots, and automated onboarding workflows.</p>
+          <div style="padding: 20px 24px 0;">
+            <h3 style="margin-top: 0;">AI Automation for HR &amp; Recruiting</h3>
+            <p style="color: #4b5563; margin: 0;">Smart pipelines streamlining resume screening, candidate ranking, interview scheduling bots, and automated onboarding workflows.</p>
 
             <div class="service-details-drawer" style="display: none;">
               <p><strong>Why Profitable:</strong> Recruiting is costly and slow; AI automation cuts time-to-hire, improves candidate quality, and lowers operational overhead.</p>
               <p><strong>What We Deliver:</strong></p>
               <ul>
                 <li>AI-powered recruiting pipelines</li>
-                <li>Automated candidate ranking & screening</li>
+                <li>Automated candidate ranking &amp; screening</li>
                 <li>Interview scheduling bots</li>
                 <li>Onboarding workflow automation</li>
               </ul>
             </div>
           </div>
-          <button class="explore-details-btn">Explore Details &rarr;</button>
+          <button type="button" class="explore-details-btn">Explore Details &rarr;</button>
         </div>
 
-      </div>
-
-      <!-- Service Card 6 -->
-      <div class="service-card" style="border-top: 4px solid #10b981;">
-        <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=600&q=80" alt="Automation Services" class="service-card-img" loading="lazy">
-        <div class="service-card-body">
-          <div>
-            <h3 style="margin-top: 0; color: #065f46;">Automation Services &amp; Digital Modeling</h3>
-            <p style="color: #4b5563; margin: 0;">Automation services that streamline workflows, plus digital modeling capabilities that improve planning and simulation.</p>
-            <div class="expanded-content">
-              <strong style="color: #065f46; font-size: 0.95rem;">Offerings:</strong>
-              <ul>
-                <li>Workflow &amp; Business Process Automation</li>
-                <li>Digital Twin &amp; Process Simulation Modeling</li>
-                <li>Operational Visibility &amp; Efficiency Tuning</li>
-                <li>Robotic Process Automation (RPA)</li>
-              </ul>
+        <!-- Service Card 6 -->
+        <div class="service-card" style="border-top: 4px solid #10b981;">
+          <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=600&q=80" alt="Automation Services" class="service-card-img" loading="lazy">
+          <div class="service-card-body">
+            <div>
+              <h3 style="margin-top: 0; color: #065f46;">Automation Services &amp; Digital Modeling</h3>
+              <p style="color: #4b5563; margin: 0;">Automation services that streamline workflows, plus digital modeling capabilities that improve planning and simulation.</p>
+              <div class="expanded-content">
+                <strong style="color: #065f46; font-size: 0.95rem;">Offerings:</strong>
+                <ul>
+                  <li>Workflow &amp; Business Process Automation</li>
+                  <li>Digital Twin &amp; Process Simulation Modeling</li>
+                  <li>Operational Visibility &amp; Efficiency Tuning</li>
+                  <li>Robotic Process Automation (RPA)</li>
+                </ul>
+              </div>
             </div>
+            <button type="button" class="arrow-link toggle-btn" style="color: #10b981;">
+              <span class="btn-text">Learn More</span> <span>&rarr;</span>
+            </button>
           </div>
-          <button type="button" class="arrow-link toggle-btn" style="color: #10b981;">
-            <span class="btn-text">Learn More</span> <span>&rarr;</span>
-          </button>
         </div>
-      </div>
 
-    </div>
+      </div>
     </div>
   </section>
 
@@ -1830,7 +2195,6 @@
           </div>
         </div>
 
-        <!-- Portfolio Item 2 -->
         <div class="portfolio-card">
           <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=600&q=80" alt="DevOps & Automated CI/CD Pipelines" loading="lazy">
           <div class="portfolio-card-content">
@@ -1840,7 +2204,6 @@
           </div>
         </div>
 
-        <!-- Portfolio Item 3 -->
         <div class="portfolio-card">
           <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=600&q=80" alt="Enterprise Analytics & Business Intelligence" loading="lazy">
           <div class="portfolio-card-content">
@@ -1850,8 +2213,6 @@
           </div>
         </div>
 
-
-        <!-- Portfolio Item 4 -->
         <div class="portfolio-card">
           <img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=600&q=80" alt="Cloud Security & Compliance Auditing" loading="lazy">
           <div class="portfolio-card-content">
@@ -1861,7 +2222,6 @@
           </div>
         </div>
 
-        <!-- Portfolio Item 5 -->
         <div class="portfolio-card">
           <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=600&q=80" alt="Scalable Web & Mobile Applications" loading="lazy">
           <div class="portfolio-card-content">
@@ -1871,7 +2231,6 @@
           </div>
         </div>
 
-        <!-- Portfolio Item 6 (New Competency Item 1) -->
         <div class="portfolio-card">
           <img src="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=600&q=80" alt="API Gateway & Microservices Orchestration" loading="lazy">
           <div class="portfolio-card-content">
@@ -1881,7 +2240,6 @@
           </div>
         </div>
 
-        <!-- Portfolio Item 7 (New Competency Item 2) -->
         <div class="portfolio-card">
           <img src="https://images.unsplash.com/photo-1531403009284-440f080d1e12?auto=format&fit=crop&w=600&q=80" alt="Disaster Recovery & High-Availability Backup" loading="lazy">
           <div class="portfolio-card-content">
@@ -1891,8 +2249,6 @@
           </div>
         </div>
 
-
-        <!-- Portfolio Item 9 (New Competency Item 4) -->
         <div class="portfolio-card">
           <img src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=600&q=80" alt="IT Consulting & Digital Strategy Advisory" loading="lazy">
           <div class="portfolio-card-content">
@@ -1910,7 +2266,6 @@
             <span style="font-size: 0.8rem; color: #38bdf8; font-weight: 600; text-transform: uppercase;">OpenAI &bull; LangChain &bull; Vector DB</span>
           </div>
         </div>
-
 
         <div class="portfolio-card">
           <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=600&q=80" alt="Real-Time Business Intelligence Dashboards" loading="lazy">
@@ -1948,8 +2303,6 @@
           </div>
         </div>
 
-
-        <!-- Portfolio Item 10 (New Competency Item 5) -->
         <div class="portfolio-card">
           <img src="https://images.unsplash.com/photo-1512758017271-d7b84c2113f1?auto=format&fit=crop&w=600&q=80" alt="Legacy System Modernization & Migration" loading="lazy">
           <div class="portfolio-card-content">
@@ -1968,7 +2321,6 @@
           </div>
         </div>
 
-
         <div class="portfolio-card">
           <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=600&q=80" alt="Cloud Infrastructure Network" loading="lazy">
           <div class="portfolio-card-content">
@@ -1978,7 +2330,6 @@
           </div>
         </div>
 
-        <!-- Portfolio Item 1 -->
         <div class="portfolio-card">
           <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=600&q=80" alt="Cybersecurity & Zero-Trust Architecture" loading="lazy">
           <div class="portfolio-card-content">
@@ -1987,8 +2338,6 @@
             <a href="#contact" class="btn-n btn-n--black" style="padding: 8px 16px; font-size: 0.85rem; background: linear-gradient(135deg, #0061ff, #38bdf8);">Secure Your Infrastructure</a>
           </div>
         </div>
-
-
 
         <div class="portfolio-card">
           <img src="https://images.unsplash.com/photo-1531403009284-440f080d1e12?auto=format&fit=crop&w=600&q=80" alt="SaaS UI & Mobile Platform" loading="lazy">
@@ -2002,24 +2351,991 @@
     </div>
   </section>
 
-  <!-- Key Metrics / Stats -->
+  <!-- Case Studies Section -->
+  <section id="case-studies" class="case-studies-bg" style="padding: 80px 0;">
+    <div class="container-n">
+      <div style="text-align: center; margin-bottom: 48px;">
+        <span style="background: rgba(0, 97, 255, 0.12); color: #0061ff; padding: 6px 16px; border-radius: 20px; font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;">Proven Outcomes</span>
+        <h2 class="title-h2" style="color: #0f172a; margin-top: 12px;">Client Case Studies</h2>
+        <p style="color: #475569; max-width: 780px; margin: 0 auto; font-size: 1.05rem;">
+          Detailed breakdowns of enterprise engineering pods, cloud migrations, intelligent platforms, self-service portals, clinical predictive analytics, and modernization initiatives across industries.
+        </p>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 28px;">
+        <!-- Existing Case Study A -->
+        <div class="case-study-card">
+          <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=700&q=80" alt="High-Throughput Payment & Telemetry Modernization" class="case-study-img" loading="lazy">
+          <div class="case-study-body">
+            <span class="case-study-metric">Financial &bull; 68% Faster Settlement &bull; 99.99% Uptime</span>
+            <h3 style="margin: 0 0 12px; color: #0f172a; font-size: 1.25rem;">High-Throughput Payment &amp; Telemetry Modernization</h3>
+            <p style="color: #475569; font-size: 0.92rem; margin-bottom: 10px;">
+              <strong>Challenge:</strong> A regional financial platform faced latency spikes and batch bottlenecks during peak transaction hours.
+            </p>
+            <p style="color: #334155; font-size: 0.92rem; margin-bottom: 12px;">
+              <strong>Solution:</strong> Re-architected core services into event-driven microservices using Node.js, Apache Kafka, and multi-AZ AWS clusters with automated observability.
+            </p>
+            <ul class="case-study-detail-list">
+              <li><strong>Architecture:</strong> Decoupled payment ingestion pipelines with idempotent event queues and real-time telemetry tracing.</li>
+              <li><strong>Reliability:</strong> Active-active failover across availability zones eliminated peak-hour transaction queuing.</li>
+            </ul>
+          </div>
+          <div class="case-study-footer">
+            <a href="#contact" style="color: #0061ff; font-weight: 700; text-decoration: none; font-size: 0.92rem;">Request Architecture Brief &rarr;</a>
+            <span class="case-study-tag">Payments &amp; Telemetry</span>
+          </div>
+        </div>
+
+        <!-- Existing Case Study B -->
+        <div class="case-study-card">
+          <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=700&q=80" alt="Healthcare Cloud Migration & Zero-Trust Security" class="case-study-img" loading="lazy">
+          <div class="case-study-body">
+            <span class="case-study-metric">Healthcare &bull; 35% Cloud Cost Reduction &bull; HIPAA Ready</span>
+            <h3 style="margin: 0 0 12px; color: #0f172a; font-size: 1.25rem;">Healthcare Cloud Migration &amp; Zero-Trust Security</h3>
+            <p style="color: #475569; font-size: 0.92rem; margin-bottom: 10px;">
+              <strong>Challenge:</strong> Aging on-premise servers created high maintenance overhead and audit friction across clinical operations.
+            </p>
+            <p style="color: #334155; font-size: 0.92rem; margin-bottom: 12px;">
+              <strong>Solution:</strong> Executed a zero-downtime migration to encrypted cloud infrastructure with role-based access, automated backups, and continuous compliance checks.
+            </p>
+            <ul class="case-study-detail-list">
+              <li><strong>Security Controls:</strong> End-to-end encryption at rest and in transit, least-privilege IAM, and audit-ready logging.</li>
+              <li><strong>Continuity:</strong> Automated snapshot replication and tested recovery runbooks shortened disaster recovery windows.</li>
+            </ul>
+          </div>
+          <div class="case-study-footer">
+            <a href="#contact" style="color: #0061ff; font-weight: 700; text-decoration: none; font-size: 0.92rem;">Discuss Cloud Migration &rarr;</a>
+            <span class="case-study-tag">HIPAA &amp; Zero-Trust</span>
+          </div>
+        </div>
+
+        <!-- Existing Case Study C -->
+        <div class="case-study-card">
+          <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=700&q=80" alt="AI Workflow & Knowledge Retrieval for Service Teams" class="case-study-img" loading="lazy">
+          <div class="case-study-body">
+            <span class="case-study-metric">Enterprise Operations &bull; 52% Faster Lead Response &bull; 24/7 Automation</span>
+            <h3 style="margin: 0 0 12px; color: #0f172a; font-size: 1.25rem;">AI Workflow &amp; Knowledge Retrieval for Service Teams</h3>
+            <p style="color: #475569; font-size: 0.92rem; margin-bottom: 10px;">
+              <strong>Challenge:</strong> Service and support teams spent hours manually routing inquiries and searching scattered documentation.
+            </p>
+            <p style="color: #334155; font-size: 0.92rem; margin-bottom: 12px;">
+              <strong>Solution:</strong> Deployed a private RAG knowledge assistant and automated CRM triage workflows integrated directly with existing intake channels.
+            </p>
+            <ul class="case-study-detail-list">
+              <li><strong>Knowledge Grounding:</strong> Indexed internal SOPs, playbooks, and technical guides into a permission-aware vector store.</li>
+              <li><strong>Workflow Impact:</strong> Automated ticket classification and instant draft responses reduced manual triage overhead.</li>
+            </ul>
+          </div>
+          <div class="case-study-footer">
+            <a href="#contact" style="color: #0061ff; font-weight: 700; text-decoration: none; font-size: 0.92rem;">Explore AI Automation &rarr;</a>
+            <span class="case-study-tag">AI RAG &amp; CRM Triage</span>
+          </div>
+        </div>
+
+        <!-- 1. Capital Market - BlackRock Insight Core Module -->
+        <div class="case-study-card">
+          <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=700&q=80" alt="BlackRock Insight Core Module Financial Analytics" class="case-study-img" loading="lazy">
+          <div class="case-study-body">
+            <span class="case-study-metric">Capital Market &bull; 95% Data Accuracy</span>
+            <h3 style="margin: 0 0 12px; color: #0f172a; font-size: 1.25rem;">Built Insight Core Module for 95% Data Accuracy</h3>
+            <p style="color: #334155; font-size: 0.92rem; margin-bottom: 10px;">
+              EquivoraSoftware engineered a secure, scalable Insight Core Module for BlackRock to automate financial data processing and enhance operational efficiency across global capital markets.
+            </p>
+            <ul class="case-study-detail-list">
+              <li><strong>Data Pipeline:</strong> Automated ingestion, normalization, and validation of multi-source institutional market datasets.</li>
+              <li><strong>Governance:</strong> Built audit trails, schema checks, and role-based access to uphold strict capital-market controls.</li>
+            </ul>
+            <div class="case-study-stats">
+              <div class="case-study-stat-box">
+                <div class="case-study-stat-value">40%</div>
+                <div class="case-study-stat-label">Faster Data Processing</div>
+              </div>
+              <div class="case-study-stat-box">
+                <div class="case-study-stat-value">30%</div>
+                <div class="case-study-stat-label">Improvement in Operational Efficiency</div>
+              </div>
+            </div>
+          </div>
+          <div class="case-study-footer">
+            <a href="#contact" style="color: #0061ff; font-weight: 700; text-decoration: none; font-size: 0.92rem;">View Case Study &rarr;</a>
+            <span class="case-study-tag">Built Insight Core Module for 95% Data Accuracy</span>
+          </div>
+        </div>
+
+        <!-- 2. FMCG - Marico Bangladesh Gamification App -->
+        <div class="case-study-card">
+          <img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=700&q=80" alt="FMCG Mobile Gamification Sales Application" class="case-study-img" loading="lazy">
+          <div class="case-study-body">
+            <span class="case-study-metric">FMCG &bull; 2X Sales</span>
+            <h3 style="margin: 0 0 12px; color: #0f172a; font-size: 1.25rem;">Modernizing the Gamification App for 2X Sales</h3>
+            <p style="color: #334155; font-size: 0.92rem; margin-bottom: 10px;">
+              EquivoraSoftware transformed Marico Bangladesh’s outdated, sluggish sales app into a high-performing gamified platform that boosted engagement and accelerated growth.
+            </p>
+            <ul class="case-study-detail-list">
+              <li><strong>Mobile Modernization:</strong> Rebuilt slow screens and API calls to deliver responsive field performance even in low-connectivity zones.</li>
+              <li><strong>Engagement Mechanics:</strong> Added real-time leaderboards, target milestones, and reward tracking for distributor and sales teams.</li>
+            </ul>
+            <div class="case-study-stats">
+              <div class="case-study-stat-box">
+                <div class="case-study-stat-value">2X</div>
+                <div class="case-study-stat-label">Faster App Experience</div>
+              </div>
+              <div class="case-study-stat-box">
+                <div class="case-study-stat-value">30%</div>
+                <div class="case-study-stat-label">Growth in Sales Revenue</div>
+              </div>
+            </div>
+          </div>
+          <div class="case-study-footer">
+            <a href="#contact" style="color: #0061ff; font-weight: 700; text-decoration: none; font-size: 0.92rem;">View Case Study &rarr;</a>
+            <span class="case-study-tag">Marico Case Study</span>
+          </div>
+        </div>
+
+        <!-- 3. AI-Driven Manufacturing -->
+        <div class="case-study-card">
+          <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=700&q=80" alt="AI-Driven Manufacturing Telemetry and Operations" class="case-study-img" loading="lazy">
+          <div class="case-study-body">
+            <span class="case-study-metric">AI-Driven Manufacturing &bull; Predictive Intelligence</span>
+            <h3 style="margin: 0 0 12px; color: #0f172a; font-size: 1.25rem;">Optimized Manufacturing with AI-Powered Intelligence</h3>
+            <p style="color: #334155; font-size: 0.92rem; margin-bottom: 10px;">
+              EquivoraSoftware unified factory data and enabled predictive analytics to improve production visibility, optimize operations, and reduce downtime.
+            </p>
+            <ul class="case-study-detail-list">
+              <li><strong>Unified Plant Telemetry:</strong> Consolidated equipment logs, production lines, and quality metrics into a single analytics layer.</li>
+              <li><strong>Predictive Alerts:</strong> Flagged anomalies early so maintenance and floor teams could prevent unplanned line stoppages.</li>
+            </ul>
+            <div class="case-study-stats">
+              <div class="case-study-stat-box">
+                <div class="case-study-stat-value">20–30%</div>
+                <div class="case-study-stat-label">Higher Operational Performance</div>
+              </div>
+              <div class="case-study-stat-box">
+                <div class="case-study-stat-value">90%+</div>
+                <div class="case-study-stat-label">Automated Data Processing</div>
+              </div>
+            </div>
+          </div>
+          <div class="case-study-footer">
+            <a href="#contact" style="color: #0061ff; font-weight: 700; text-decoration: none; font-size: 0.92rem;">View Case Study &rarr;</a>
+            <span class="case-study-tag">AI-Driven Transformation for a Fortune 500 Manufacturing Enterprise</span>
+          </div>
+        </div>
+
+        <!-- 4. Financial Services - GCC Developer Onboarding -->
+        <div class="case-study-card">
+          <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=700&q=80" alt="Global Capability Center Engineering Team Onboarding" class="case-study-img" loading="lazy">
+          <div class="case-study-body">
+            <span class="case-study-metric">Financial Services &bull; GCC Scaling</span>
+            <h3 style="margin: 0 0 12px; color: #0f172a; font-size: 1.25rem;">Onboarded 160 Developers in 30 Days</h3>
+            <p style="color: #334155; font-size: 0.92rem; margin-bottom: 10px;">
+              EquivoraSoftware helped a global financial services leader rapidly scale its GCC with enterprise-ready Java, .NET, and QA talent while maintaining quality, governance, and compliance.
+            </p>
+            <ul class="case-study-detail-list">
+              <li><strong>Structured Pod Ramp:</strong> Pre-vetted multi-disciplinary engineers across Java, .NET, and automated QA to hit sprint velocity quickly.</li>
+              <li><strong>Compliance Alignment:</strong> Standardized security onboarding, access controls, and financial engineering playbooks from day one.</li>
+            </ul>
+            <div class="case-study-stats">
+              <div class="case-study-stat-box">
+                <div class="case-study-stat-value">50%</div>
+                <div class="case-study-stat-label">Faster Time-to-Hire</div>
+              </div>
+              <div class="case-study-stat-box">
+                <div class="case-study-stat-value">95%+</div>
+                <div class="case-study-stat-label">Onboarding Success Rate</div>
+              </div>
+            </div>
+          </div>
+          <div class="case-study-footer">
+            <a href="#contact" style="color: #0061ff; font-weight: 700; text-decoration: none; font-size: 0.92rem;">View Case Study &rarr;</a>
+            <span class="case-study-tag">GCC</span>
+          </div>
+        </div>
+
+        <!-- 5. Healthcare & Life-Saving Logistics - National Blood Exchange -->
+        <div class="case-study-card">
+          <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=700&q=80" alt="Healthcare Logistics and Clinical Cloud Platform" class="case-study-img" loading="lazy">
+          <div class="case-study-body">
+            <span class="case-study-metric">Healthcare &amp; Life-Saving Logistics &bull; Azure</span>
+            <h3 style="margin: 0 0 12px; color: #0f172a; font-size: 1.25rem;">Modernized the National Blood Exchange on Azure</h3>
+            <p style="color: #334155; font-size: 0.92rem; margin-bottom: 10px;">
+              EquivoraSoftware migrated AABB’s mission-critical National Blood Exchange platform to Microsoft Azure with zero disruption, strengthening security, reliability, and deployment efficiency.
+            </p>
+            <ul class="case-study-detail-list">
+              <li><strong>Mission-Critical Cutover:</strong> Phased cloud migration and cutover protocols kept life-saving supply coordination uninterrupted.</li>
+              <li><strong>Release Automation:</strong> Automated CI/CD pipelines and Azure monitoring sped up feature rollouts and incident response.</li>
+            </ul>
+            <div class="case-study-stats">
+              <div class="case-study-stat-box">
+                <div class="case-study-stat-value">100%</div>
+                <div class="case-study-stat-label">Zero Downtime During Migration</div>
+              </div>
+              <div class="case-study-stat-box">
+                <div class="case-study-stat-value">60%</div>
+                <div class="case-study-stat-label">Faster Software Deployments</div>
+              </div>
+            </div>
+          </div>
+          <div class="case-study-footer">
+            <a href="#contact" style="color: #0061ff; font-weight: 700; text-decoration: none; font-size: 0.92rem;">View Case Study &rarr;</a>
+            <span class="case-study-tag">NBE</span>
+          </div>
+        </div>
+
+        <!-- 6. Capital Market - 45+ Java Developers Augmented -->
+        <div class="case-study-card">
+          <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=700&q=80" alt="Enterprise Java Engineering and Modernization" class="case-study-img" loading="lazy">
+          <div class="case-study-body">
+            <span class="case-study-metric">Capital Market &bull; Java Engineering</span>
+            <h3 style="margin: 0 0 12px; color: #0f172a; font-size: 1.25rem;">45+ Java Developers Augmented for a Global Investment Firm</h3>
+            <p style="color: #334155; font-size: 0.92rem; margin-bottom: 10px;">
+              EquivoraSoftware scaled Java engineering capacity to modernize financial platforms, automate workflows, and improve application performance for a global investment firm.
+            </p>
+            <ul class="case-study-detail-list">
+              <li><strong>Platform Modernization:</strong> Refactored legacy Java modules, optimized query execution, and streamlined trade/portfolio workflows.</li>
+              <li><strong>Scalable Delivery:</strong> Embedded squads integrated directly with internal architecture leads and release schedules.</li>
+            </ul>
+            <div class="case-study-stats">
+              <div class="case-study-stat-box">
+                <div class="case-study-stat-value">45+</div>
+                <div class="case-study-stat-label">Java Developers Deployed</div>
+              </div>
+              <div class="case-study-stat-box">
+                <div class="case-study-stat-value">40%</div>
+                <div class="case-study-stat-label">Improvement in Application Performance</div>
+              </div>
+            </div>
+          </div>
+          <div class="case-study-footer">
+            <a href="#contact" style="color: #0061ff; font-weight: 700; text-decoration: none; font-size: 0.92rem;">View Case Study &rarr;</a>
+            <span class="case-study-tag">Deployed 45+ Java Developers for Enterprise Modernization</span>
+          </div>
+        </div>
+
+        <!-- 7. Capital Market - Scaled DevOps Capabilities -->
+        <div class="case-study-card">
+          <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=700&q=80" alt="Automated DevOps Infrastructure and Cloud Pipelines" class="case-study-img" loading="lazy">
+          <div class="case-study-body">
+            <span class="case-study-metric">Capital Market &bull; DevOps &amp; Cloud</span>
+            <h3 style="margin: 0 0 12px; color: #0f172a; font-size: 1.25rem;">Scaled DevOps Capabilities for a Global Investment Firm</h3>
+            <p style="color: #334155; font-size: 0.92rem; margin-bottom: 10px;">
+              EquivoraSoftware deployed 5 specialized DevOps professionals to strengthen cloud operations, automate infrastructure, and accelerate enterprise delivery.
+            </p>
+            <ul class="case-study-detail-list">
+              <li><strong>Infrastructure as Code:</strong> Standardized environment provisioning, deployment pipelines, and automated runtime checks.</li>
+              <li><strong>Seamless Transition:</strong> Handover and automation workflows kept active financial releases running without interruption.</li>
+            </ul>
+            <div class="case-study-stats">
+              <div class="case-study-stat-box">
+                <div class="case-study-stat-value">5</div>
+                <div class="case-study-stat-label">DevOps Professionals Deployed</div>
+              </div>
+              <div class="case-study-stat-box">
+                <div class="case-study-stat-value">0</div>
+                <div class="case-study-stat-label">Disruption to Project Delivery</div>
+              </div>
+            </div>
+          </div>
+          <div class="case-study-footer">
+            <a href="#contact" style="color: #0061ff; font-weight: 700; text-decoration: none; font-size: 0.92rem;">View Case Study &rarr;</a>
+            <span class="case-study-tag">Scaling Enterprise DevOps Teams for a Global Investment Management Firm</span>
+          </div>
+        </div>
+
+        <!-- 8. Telecommunications - 10 DevOps Engineers -->
+        <div class="case-study-card">
+          <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=700&q=80" alt="Telecommunications Cloud Network and Automation" class="case-study-img" loading="lazy">
+          <div class="case-study-body">
+            <span class="case-study-metric">Telecommunications &bull; Cloud Automation</span>
+            <h3 style="margin: 0 0 12px; color: #0f172a; font-size: 1.25rem;">Deployed 10 DevOps Engineers for a Leading Telecom Company</h3>
+            <p style="color: #334155; font-size: 0.92rem; margin-bottom: 10px;">
+              EquivoraSoftware deployed 10 DevOps engineers to accelerate software releases, automate infrastructure, and improve reliability across large-scale cloud environments.
+            </p>
+            <ul class="case-study-detail-list">
+              <li><strong>Automated Release Velocity:</strong> Streamlined build, test, and rollout pipelines across high-scale telecom cloud workloads.</li>
+              <li><strong>Reduced Manual Ops:</strong> Replaced repetitive configuration and provisioning tasks with repeatable automation scripts.</li>
+            </ul>
+            <div class="case-study-stats">
+              <div class="case-study-stat-box">
+                <div class="case-study-stat-value">60%</div>
+                <div class="case-study-stat-label">Faster Software Releases</div>
+              </div>
+              <div class="case-study-stat-box">
+                <div class="case-study-stat-value">70%</div>
+                <div class="case-study-stat-label">Less Manual Infrastructure Work</div>
+              </div>
+            </div>
+          </div>
+          <div class="case-study-footer">
+            <a href="#contact" style="color: #0061ff; font-weight: 700; text-decoration: none; font-size: 0.92rem;">View Case Study &rarr;</a>
+            <span class="case-study-tag">Telecom Cloud Automation</span>
+          </div>
+        </div>
+
+        <!-- NEW 1. Capital Market - Scaled a Global Investment Firm with 8+ .NET Developers -->
+        <div class="case-study-card">
+          <img src="https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?auto=format&fit=crop&w=700&q=80" alt="Financial Document Workflow and .NET Engineering" class="case-study-img" loading="lazy">
+          <div class="case-study-body">
+            <span class="case-study-metric">Capital Market &bull; .NET &amp; Workflow Automation</span>
+            <h3 style="margin: 0 0 12px; color: #0f172a; font-size: 1.25rem;">Scaled a Global Investment Firm with 8+ .NET Developers</h3>
+            <p style="color: #334155; font-size: 0.92rem; margin-bottom: 10px;">
+              EquivoraSoftware deployed 8+ dedicated .NET developers to accelerate enterprise application development, automate investment workflows, and modernize financial platforms.
+            </p>
+            <ul class="case-study-detail-list">
+              <li><strong>Document &amp; Workflow Automation:</strong> Automated document intake and investment processing steps to cut turnaround time.</li>
+              <li><strong>Platform Modernization:</strong> Built modular .NET services to support high-volume financial operations reliably.</li>
+            </ul>
+            <div class="case-study-stats">
+              <div class="case-study-stat-box">
+                <div class="case-study-stat-value">8+</div>
+                <div class="case-study-stat-label">.NET Developers Deployed</div>
+              </div>
+              <div class="case-study-stat-box">
+                <div class="case-study-stat-value">40%</div>
+                <div class="case-study-stat-label">Faster Document Processing</div>
+              </div>
+            </div>
+          </div>
+          <div class="case-study-footer">
+            <a href="#contact" style="color: #0061ff; font-weight: 700; text-decoration: none; font-size: 0.92rem;">View Case Study &rarr;</a>
+            <span class="case-study-tag">How We Helped a Global Investment Firm Scale with 8+ .NET Developers</span>
+          </div>
+        </div>
+
+        <!-- NEW 2. Financial Services - Scaled Arambh's Digital Lending Platform with AWS -->
+        <div class="case-study-card">
+          <img src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=700&q=80" alt="Digital Lending Platform on Scalable AWS Cloud" class="case-study-img" loading="lazy">
+          <div class="case-study-body">
+            <span class="case-study-metric">Financial Services &bull; AWS Digital Lending</span>
+            <h3 style="margin: 0 0 12px; color: #0f172a; font-size: 1.25rem;">Scaled Arambh’s Digital Lending Platform with AWS</h3>
+            <p style="color: #334155; font-size: 0.92rem; margin-bottom: 10px;">
+              EquivoraSoftware migrated Arambh’s lending platform to AWS, enabling faster loan processing, scalable infrastructure, and reliable performance during peak demand.
+            </p>
+            <ul class="case-study-detail-list">
+              <li><strong>Elastic AWS Architecture:</strong> Auto-scaling cloud components absorbed lending volume surges without degrading response times.</li>
+              <li><strong>Cost &amp; Speed Gains:</strong> Right-sized cloud resources and streamlined processing workflows for faster loan approvals.</li>
+            </ul>
+            <div class="case-study-stats">
+              <div class="case-study-stat-box">
+                <div class="case-study-stat-value">60%</div>
+                <div class="case-study-stat-label">Faster Loan Processing</div>
+              </div>
+              <div class="case-study-stat-box">
+                <div class="case-study-stat-value">40%</div>
+                <div class="case-study-stat-label">Reduction in Infrastructure Costs</div>
+              </div>
+            </div>
+          </div>
+          <div class="case-study-footer">
+            <a href="#contact" style="color: #0061ff; font-weight: 700; text-decoration: none; font-size: 0.92rem;">View Case Study &rarr;</a>
+            <span class="case-study-tag">ARAMBH</span>
+          </div>
+        </div>
+
+        <!-- NEW 3. Manufacturing - Optimized Cloud Operations Across 200+ Domains -->
+        <div class="case-study-card">
+          <img src="https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=700&q=80" alt="Multi-Domain Cloud Operations and Security Monitoring" class="case-study-img" loading="lazy">
+          <div class="case-study-body">
+            <span class="case-study-metric">Manufacturing &bull; Multi-Domain Cloud Ops</span>
+            <h3 style="margin: 0 0 12px; color: #0f172a; font-size: 1.25rem;">Optimized Cloud Operations Across 200+ Domains</h3>
+            <p style="color: #334155; font-size: 0.92rem; margin-bottom: 10px;">
+              EquivoraSoftware helped ICP Group centralize cloud hosting, strengthen website security, and maintain reliable performance across 30+ business-critical websites.
+            </p>
+            <ul class="case-study-detail-list">
+              <li><strong>Centralized Governance:</strong> Consolidated hosting management across 200+ domains and 30+ mission-critical sites.</li>
+              <li><strong>Hardened Security &amp; Uptime:</strong> Unified TLS, WAF, and monitoring policies sharply reduced outage frequency.</li>
+            </ul>
+            <div class="case-study-stats">
+              <div class="case-study-stat-box">
+                <div class="case-study-stat-value">99.9%</div>
+                <div class="case-study-stat-label">Website Uptime</div>
+              </div>
+              <div class="case-study-stat-box">
+                <div class="case-study-stat-value">60%</div>
+                <div class="case-study-stat-label">Fewer Downtime Incidents</div>
+              </div>
+            </div>
+          </div>
+          <div class="case-study-footer">
+            <a href="#contact" style="color: #0061ff; font-weight: 700; text-decoration: none; font-size: 0.92rem;">View Case Study &rarr;</a>
+            <span class="case-study-tag">ICP</span>
+          </div>
+        </div>
+
+        <!-- NEW 4. FinTech - Delivered Java and SQL Engineers for FinTech -->
+        <div class="case-study-card">
+          <img src="https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=700&q=80" alt="FinTech SQL Database Optimization and Java Engineering" class="case-study-img" loading="lazy">
+          <div class="case-study-body">
+            <span class="case-study-metric">FinTech &bull; Java &amp; SQL Modernization</span>
+            <h3 style="margin: 0 0 12px; color: #0f172a; font-size: 1.25rem;">Delivered Java and SQL Engineers for FinTech</h3>
+            <p style="color: #334155; font-size: 0.92rem; margin-bottom: 10px;">
+              EquivoraSoftware provided skilled Java and SQL engineers to modernize a global fintech’s core investment platform, improving scalability and performance.
+            </p>
+            <ul class="case-study-detail-list">
+              <li><strong>Core Investment Stack:</strong> Tuned SQL schemas and queries while refactoring Java services for higher throughput.</li>
+              <li><strong>Rapid Pod Ramp:</strong> Onboarded 20+ specialists in 7 weeks to accelerate product roadmap delivery.</li>
+            </ul>
+            <div class="case-study-stats">
+              <div class="case-study-stat-box">
+                <div class="case-study-stat-value">20+</div>
+                <div class="case-study-stat-label">Developers Onboarded in 7 Weeks</div>
+              </div>
+              <div class="case-study-stat-box">
+                <div class="case-study-stat-value">40%</div>
+                <div class="case-study-stat-label">Faster Feature Delivery</div>
+              </div>
+            </div>
+          </div>
+          <div class="case-study-footer">
+            <a href="#contact" style="color: #0061ff; font-weight: 700; text-decoration: none; font-size: 0.92rem;">View Case Study &rarr;</a>
+            <span class="case-study-tag">Delivered Java and SQL Engineers for FinTech</span>
+          </div>
+        </div>
+
+        <!-- NEW 5. FinTech - Strengthened FinTech Engineering with .NET Talent -->
+        <div class="case-study-card">
+          <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=700&q=80" alt="Rapid Engineering Pod Collaboration for FinTech" class="case-study-img" loading="lazy">
+          <div class="case-study-body">
+            <span class="case-study-metric">FinTech &bull; .NET &amp; C# Engineering</span>
+            <h3 style="margin: 0 0 12px; color: #0f172a; font-size: 1.25rem;">Strengthened FinTech Engineering with .NET Talent</h3>
+            <p style="color: #334155; font-size: 0.92rem; margin-bottom: 10px;">
+              EquivoraSoftware helped a Fortune-250 fintech company strengthen its engineering team with skilled .NET and C# resources for next-generation financial applications.
+            </p>
+            <ul class="case-study-detail-list">
+              <li><strong>Rapid Deployment:</strong> Matched and deployed qualified .NET/C# engineers within 48 hours to close critical skill gaps.</li>
+              <li><strong>Dedicated Alignment:</strong> Full-time dedicated allocation kept engineering focus aligned with enterprise financial goals.</li>
+            </ul>
+            <div class="case-study-stats">
+              <div class="case-study-stat-box">
+                <div class="case-study-stat-value">48 Hours</div>
+                <div class="case-study-stat-label">Rapid Talent Deployment</div>
+              </div>
+              <div class="case-study-stat-box">
+                <div class="case-study-stat-value">100%</div>
+                <div class="case-study-stat-label">Dedicated Resource Support</div>
+              </div>
+            </div>
+          </div>
+          <div class="case-study-footer">
+            <a href="#contact" style="color: #0061ff; font-weight: 700; text-decoration: none; font-size: 0.92rem;">View Case Study &rarr;</a>
+            <span class="case-study-tag">Strengthened FinTech Engineering with .NET Talent</span>
+          </div>
+        </div>
+
+        <!-- NEW 6. Healthcare - Built Hybrid Healthcare App on Apache Cordova -->
+        <div class="case-study-card">
+          <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=700&q=80" alt="Digital Medical Records on Hybrid Healthcare Mobile App" class="case-study-img" loading="lazy">
+          <div class="case-study-body">
+            <span class="case-study-metric">Healthcare &bull; Apache Cordova Mobile App</span>
+            <h3 style="margin: 0 0 12px; color: #0f172a; font-size: 1.25rem;">Built Hybrid Healthcare App on Apache Cordova</h3>
+            <p style="color: #334155; font-size: 0.92rem; margin-bottom: 10px;">
+              EquivoraSoftware developed a secure hybrid mobile application for patients to store, access, and share medical records on one platform, enabling easy management of prescriptions, reports, and family health data.
+            </p>
+            <ul class="case-study-detail-list">
+              <li><strong>Unified Health Hub:</strong> Centralized prescriptions, lab reports, and multi-member family records in a single mobile interface.</li>
+              <li><strong>Paperless Workflows:</strong> Digitized record storage and sharing to cut manual paperwork and speed up retrieval.</li>
+            </ul>
+            <div class="case-study-stats">
+              <div class="case-study-stat-box">
+                <div class="case-study-stat-value">50%</div>
+                <div class="case-study-stat-label">Faster Access to Medical Records</div>
+              </div>
+              <div class="case-study-stat-box">
+                <div class="case-study-stat-value">70%</div>
+                <div class="case-study-stat-label">Reduction in Paper Usage &amp; Manual Effort</div>
+              </div>
+            </div>
+          </div>
+          <div class="case-study-footer">
+            <a href="#contact" style="color: #0061ff; font-weight: 700; text-decoration: none; font-size: 0.92rem;">View Case Study &rarr;</a>
+            <span class="case-study-tag">Built Hybrid Healthcare App</span>
+          </div>
+        </div>
+
+        <!-- NEW 7. Auto Parts - Built Auto Parts Smart Sales App for Enhanced Efficiency -->
+        <div class="case-study-card">
+          <img src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=700&q=80" alt="Automotive Spare Parts Ordering and Mobile Sales App" class="case-study-img" loading="lazy">
+          <div class="case-study-body">
+            <span class="case-study-metric">Auto Parts &bull; Cross-Platform Sales App</span>
+            <h3 style="margin: 0 0 12px; color: #0f172a; font-size: 1.25rem;">Built Auto Parts Smart Sales App for Enhanced Efficiency</h3>
+            <p style="color: #334155; font-size: 0.92rem; margin-bottom: 10px;">
+              EquivoraSoftware developed a cross-platform mobile app for Maruti’s sales executives to automate and simplify the purchase order process for genuine spare parts.
+            </p>
+            <ul class="case-study-detail-list">
+              <li><strong>Guided Order Workflow:</strong> Replaced manual spare-parts ordering steps with an intuitive mobile purchase-order flow.</li>
+              <li><strong>Field Productivity:</strong> Empowered sales executives to submit orders faster and spend more time on dealer relationships.</li>
+            </ul>
+            <div class="case-study-stats">
+              <div class="case-study-stat-box">
+                <div class="case-study-stat-value">35%</div>
+                <div class="case-study-stat-label">Faster Order Processing</div>
+              </div>
+              <div class="case-study-stat-box">
+                <div class="case-study-stat-value">40%</div>
+                <div class="case-study-stat-label">Improvement in Sales Team Efficiency</div>
+              </div>
+            </div>
+          </div>
+          <div class="case-study-footer">
+            <a href="#contact" style="color: #0061ff; font-weight: 700; text-decoration: none; font-size: 0.92rem;">View Case Study &rarr;</a>
+            <span class="case-study-tag">Auto Parts Smart Sales App</span>
+          </div>
+        </div>
+
+        <!-- NEW 8. Healthcare - Transforming Patient Management with Attribution Algorithm -->
+        <div class="case-study-card">
+          <img src="https://images.unsplash.com/photo-1559757175-0eb30cd8c063?auto=format&fit=crop&w=700&q=80" alt="Healthcare Provider Attribution and Care Analytics" class="case-study-img" loading="lazy">
+          <div class="case-study-body">
+            <span class="case-study-metric">Healthcare &bull; Patient Attribution Algorithm</span>
+            <h3 style="margin: 0 0 12px; color: #0f172a; font-size: 1.25rem;">Transforming Patient Management with Attribution Algorithm</h3>
+            <p style="color: #334155; font-size: 0.92rem; margin-bottom: 10px;">
+              EquivoraSoftware built a custom attribution algorithm to help healthcare payers identify the primary provider responsible for each patient’s care, improving cost tracking and care quality measurement.
+            </p>
+            <ul class="case-study-detail-list">
+              <li><strong>Provider Attribution Logic:</strong> Analyzed encounter and care patterns to accurately assign primary care responsibility.</li>
+              <li><strong>Cost &amp; Quality Analytics:</strong> Enabled payers to measure outcomes, coordinate care pathways, and track episode costs cleanly.</li>
+            </ul>
+            <div class="case-study-stats">
+              <div class="case-study-stat-box">
+                <div class="case-study-stat-value">90%</div>
+                <div class="case-study-stat-label">Accuracy in Patient-Provider Attribution</div>
+              </div>
+              <div class="case-study-stat-box">
+                <div class="case-study-stat-value">40%</div>
+                <div class="case-study-stat-label">Improvement in Care Coordination Efficiency</div>
+              </div>
+            </div>
+          </div>
+          <div class="case-study-footer">
+            <a href="#contact" style="color: #0061ff; font-weight: 700; text-decoration: none; font-size: 0.92rem;">View Case Study &rarr;</a>
+            <span class="case-study-tag">Transforming Patient Management with Attribution Algorithm</span>
+          </div>
+        </div>
+
+        <!-- NEW 9. Media & Entertainment - Integrated 13 Software Products with SOA -->
+        <div class="case-study-card">
+          <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=700&q=80" alt="Media Production Workflow and Service-Oriented Integration" class="case-study-img" loading="lazy">
+          <div class="case-study-body">
+            <span class="case-study-metric">Media &amp; Entertainment &bull; Service-Oriented Architecture</span>
+            <h3 style="margin: 0 0 12px; color: #0f172a; font-size: 1.25rem;">Integrated 13 Software Products with SOA</h3>
+            <p style="color: #334155; font-size: 0.92rem; margin-bottom: 10px;">
+              EquivoraSoftware integrated 13 independent software products using Service-Oriented Architecture to streamline media workflows and deliver a seamless user experience.
+            </p>
+            <ul class="case-study-detail-list">
+              <li><strong>Service-Oriented Integration:</strong> Connected 13 standalone tools through standardized service contracts and shared data flows.</li>
+              <li><strong>Unified Media Experience:</strong> Eliminated fragmented handoffs so users could move across media workflows without friction.</li>
+            </ul>
+            <div class="case-study-stats">
+              <div class="case-study-stat-box">
+                <div class="case-study-stat-value">13</div>
+                <div class="case-study-stat-label">Software Products Integrated</div>
+              </div>
+              <div class="case-study-stat-box">
+                <div class="case-study-stat-value">1</div>
+                <div class="case-study-stat-label">Unified User Experience</div>
+              </div>
+            </div>
+          </div>
+          <div class="case-study-footer">
+            <a href="#contact" style="color: #0061ff; font-weight: 700; text-decoration: none; font-size: 0.92rem;">View Case Study &rarr;</a>
+            <span class="case-study-tag">SOA Media Integration</span>
+          </div>
+        </div>
+
+        <!-- NEW 10. Customer Self-Service Portal -->
+        <div class="case-study-card">
+          <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=700&q=80" alt="Customer Self-Service Portal Across Devices" class="case-study-img" loading="lazy">
+          <div class="case-study-body">
+            <span class="case-study-metric">Customer Self-Service Portal &bull; Cross-Device Experience</span>
+            <h3 style="margin: 0 0 12px; color: #0f172a; font-size: 1.25rem;">Built Customer Self-Service Platform</h3>
+            <p style="color: #334155; font-size: 0.92rem; margin-bottom: 10px;">
+              EquivoraSoftware developed a unified self-service portal enabling customers to manage accounts, make payments, and resolve issues seamlessly across devices.
+            </p>
+            <ul class="case-study-detail-list">
+              <li><strong>Omnichannel Account Hub:</strong> Consolidated profile management, billing history, and issue tracking into a single responsive interface across desktop and mobile.</li>
+              <li><strong>Streamlined Payments &amp; Resolution:</strong> Enabled fast digital bill payments and guided self-service troubleshooting to cut incoming support volume.</li>
+            </ul>
+            <div class="case-study-stats">
+              <div class="case-study-stat-box">
+                <div class="case-study-stat-value">60%</div>
+                <div class="case-study-stat-label">Reduction in Support Calls</div>
+              </div>
+              <div class="case-study-stat-box">
+                <div class="case-study-stat-value">45%</div>
+                <div class="case-study-stat-label">Faster Bill Payments</div>
+              </div>
+            </div>
+          </div>
+          <div class="case-study-footer">
+            <a href="#contact" style="color: #0061ff; font-weight: 700; text-decoration: none; font-size: 0.92rem;">View Case Study &rarr;</a>
+            <span class="case-study-tag">Built Customer Self-Service Platform</span>
+          </div>
+        </div>
+
+        <!-- NEW 11. Employee Intranet Portal -->
+        <div class="case-study-card">
+          <img src="https://images.unsplash.com/photo-1542744094-24638eff58bb?auto=format&fit=crop&w=700&q=80" alt="Employee Intranet Portal and Workplace Collaboration" class="case-study-img" loading="lazy">
+          <div class="case-study-body">
+            <span class="case-study-metric">Employee Intranet Portal &bull; Digital Workplace</span>
+            <h3 style="margin: 0 0 12px; color: #0f172a; font-size: 1.25rem;">Created Employee Intranet Portal for Better Collaboration</h3>
+            <p style="color: #334155; font-size: 0.92rem; margin-bottom: 10px;">
+              EquivoraSoftware built a modern intranet ecosystem that improved collaboration, navigation, and microsite creation while enhancing brand presentation.
+            </p>
+            <ul class="case-study-detail-list">
+              <li><strong>Intuitive Navigation &amp; Microsites:</strong> Re-architected information architecture and self-service microsite templates for departments and teams.</li>
+              <li><strong>Workplace Engagement:</strong> Unified announcements, collaboration spaces, and consistent brand styling to boost daily employee participation.</li>
+            </ul>
+            <div class="case-study-stats">
+              <div class="case-study-stat-box">
+                <div class="case-study-stat-value">50%</div>
+                <div class="case-study-stat-label">Faster Navigation</div>
+              </div>
+              <div class="case-study-stat-box">
+                <div class="case-study-stat-value">40%</div>
+                <div class="case-study-stat-label">Increase in Employee Engagement</div>
+              </div>
+            </div>
+          </div>
+          <div class="case-study-footer">
+            <a href="#contact" style="color: #0061ff; font-weight: 700; text-decoration: none; font-size: 0.92rem;">View Case Study &rarr;</a>
+            <span class="case-study-tag">Created Employee Intranet Portal for Better Collaboration</span>
+          </div>
+        </div>
+
+        <!-- NEW 12. Retail - Retail Mobile Shopping App -->
+        <div class="case-study-card">
+          <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=700&q=80" alt="Retail Mobile Shopping App and Checkout Experience" class="case-study-img" loading="lazy">
+          <div class="case-study-body">
+            <span class="case-study-metric">Retail &bull; Apache Cordova &amp; IBM WorkLight</span>
+            <h3 style="margin: 0 0 12px; color: #0f172a; font-size: 1.25rem;">Created Retail Mobile Shopping App with Secure Payments</h3>
+            <p style="color: #334155; font-size: 0.92rem; margin-bottom: 10px;">
+              EquivoraSoftware designed a cross-platform retail shopping app using Apache Cordova and IBM WorkLight, offering seamless navigation, secure payment options, and personalized offers for users.
+            </p>
+            <ul class="case-study-detail-list">
+              <li><strong>Cross-Platform Mobility:</strong> Built on Apache Cordova and IBM WorkLight to deliver consistent browsing and catalog discovery across devices.</li>
+              <li><strong>Frictionless Checkout &amp; Offers:</strong> Integrated encrypted payment flows and targeted promotional offers to lift conversions and mobile orders.</li>
+            </ul>
+            <div class="case-study-stats">
+              <div class="case-study-stat-box">
+                <div class="case-study-stat-value">45%</div>
+                <div class="case-study-stat-label">Rise in Mobile Transactions</div>
+              </div>
+              <div class="case-study-stat-box">
+                <div class="case-study-stat-value">30%</div>
+                <div class="case-study-stat-label">Improvement in Checkout Conversion Rate</div>
+              </div>
+            </div>
+          </div>
+          <div class="case-study-footer">
+            <a href="#contact" style="color: #0061ff; font-weight: 700; text-decoration: none; font-size: 0.92rem;">View Case Study &rarr;</a>
+            <span class="case-study-tag">Created Retail Mobile Shopping App with Secure Payments</span>
+          </div>
+        </div>
+
+        <!-- NEW 13. Healthcare - Sepsis Prediction Model -->
+        <div class="case-study-card">
+          <img src="https://images.unsplash.com/photo-1581595220892-b0739db3ba8c?auto=format&fit=crop&w=700&q=80" alt="Predictive Clinical Monitoring for Sepsis Risk Detection" class="case-study-img" loading="lazy">
+          <div class="case-study-body">
+            <span class="case-study-metric">Healthcare &bull; Predictive Clinical Analytics</span>
+            <h3 style="margin: 0 0 12px; color: #0f172a; font-size: 1.25rem;">Built Sepsis Prediction Model for Early Diagnosis</h3>
+            <p style="color: #334155; font-size: 0.92rem; margin-bottom: 10px;">
+              EquivoraSoftware implemented a predictive analytics solution to identify patients at high risk of sepsis using vital signs data, empowering clinicians with timely decision-making tools.
+            </p>
+            <ul class="case-study-detail-list">
+              <li><strong>Vital Signs Risk Scoring:</strong> Continuously evaluated patient vital sign streams to surface early sepsis risk indicators before deterioration escalates.</li>
+              <li><strong>Clinical Decision Support:</strong> Delivered actionable risk alerts inside care workflows so clinicians could intervene faster.</li>
+            </ul>
+            <div class="case-study-stats">
+              <div class="case-study-stat-box">
+                <div class="case-study-stat-value">85%</div>
+                <div class="case-study-stat-label">Accuracy in Sepsis Risk Detection</div>
+              </div>
+              <div class="case-study-stat-box">
+                <div class="case-study-stat-value">50%</div>
+                <div class="case-study-stat-label">Faster Clinical Response Time</div>
+              </div>
+            </div>
+          </div>
+          <div class="case-study-footer">
+            <a href="#contact" style="color: #0061ff; font-weight: 700; text-decoration: none; font-size: 0.92rem;">View Case Study &rarr;</a>
+            <span class="case-study-tag">Built Sepsis Prediction Model for Early Diagnosis</span>
+          </div>
+        </div>
+
+        <!-- NEW 14. Insurance - Legacy Insurance System with .NET -->
+        <div class="case-study-card">
+          <img src="https://images.unsplash.com/photo-1512758017271-d7b84c2113f1?auto=format&fit=crop&w=700&q=80" alt="Legacy Insurance Platform Modernization with .NET Services" class="case-study-img" loading="lazy">
+          <div class="case-study-body">
+            <span class="case-study-metric">Insurance &bull; COM+ to WCF .NET &amp; SOA</span>
+            <h3 style="margin: 0 0 12px; color: #0f172a; font-size: 1.25rem;">Modernized a Legacy Insurance System with .NET</h3>
+            <p style="color: #334155; font-size: 0.92rem; margin-bottom: 10px;">
+              EquivoraSoftware reverse-engineered legacy COM+ services and rebuilt them as modern WCF .NET services to support SOA adoption, improve productivity, and reduce costs.
+            </p>
+            <ul class="case-study-detail-list">
+              <li><strong>Reverse-Engineering &amp; WCF Rebuild:</strong> Mapped legacy COM+ components and re-implemented them as standardized WCF .NET services.</li>
+              <li><strong>SOA Reusability &amp; Savings:</strong> Enabled cross-system service reuse that lowered maintenance overhead and accelerated delivery.</li>
+            </ul>
+            <div class="case-study-stats">
+              <div class="case-study-stat-box">
+                <div class="case-study-stat-value">2</div>
+                <div class="case-study-stat-label">Legacy Technologies Modernized</div>
+              </div>
+              <div class="case-study-stat-box">
+                <div class="case-study-stat-value">100%</div>
+                <div class="case-study-stat-label">Reusable Service Approach</div>
+              </div>
+            </div>
+          </div>
+          <div class="case-study-footer">
+            <a href="#contact" style="color: #0061ff; font-weight: 700; text-decoration: none; font-size: 0.92rem;">View Case Study &rarr;</a>
+            <span class="case-study-tag">Modernized a Legacy Insurance System with .NET</span>
+          </div>
+        </div>
+
+        <!-- NEW 15. eCommerce - Video E-Commerce Platform -->
+        <div class="case-study-card">
+          <img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=700&q=80" alt="Interactive Video E-Commerce Streaming and Discovery" class="case-study-img" loading="lazy">
+          <div class="case-study-body">
+            <span class="case-study-metric">eCommerce &bull; Interactive Video Commerce</span>
+            <h3 style="margin: 0 0 12px; color: #0f172a; font-size: 1.25rem;">Developed a Video E-Commerce Platform</h3>
+            <p style="color: #334155; font-size: 0.92rem; margin-bottom: 10px;">
+              EquivoraSoftware built a video-driven e-commerce platform to improve product discovery, customer engagement, and the overall shopping experience.
+            </p>
+            <ul class="case-study-detail-list">
+              <li><strong>Interactive Video Discovery:</strong> Embedded rich shoppable video experiences that showcase product usage and features in context.</li>
+              <li><strong>Sustained Content Engagement:</strong> Kept shoppers exploring catalogs longer with dynamic video feeds and seamless merchandising flows.</li>
+            </ul>
+            <div class="case-study-stats">
+              <div class="case-study-stat-box">
+                <div class="case-study-stat-value">3X</div>
+                <div class="case-study-stat-label">More Engaging Product Experience</div>
+              </div>
+              <div class="case-study-stat-box">
+                <div class="case-study-stat-value">2X</div>
+                <div class="case-study-stat-label">Improved Content Engagement</div>
+              </div>
+            </div>
+          </div>
+          <div class="case-study-footer">
+            <a href="#contact" style="color: #0061ff; font-weight: 700; text-decoration: none; font-size: 0.92rem;">View Case Study &rarr;</a>
+            <span class="case-study-tag">Developed a Video E-Commerce Platform</span>
+          </div>
+        </div>
+
+        <!-- NEW 16. Healthcare - Online Doctor Consultation App -->
+        <div class="case-study-card">
+          <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=700&q=80" alt="Telehealth Online Doctor Consultation Application" class="case-study-img" loading="lazy">
+          <div class="case-study-body">
+            <span class="case-study-metric">Healthcare &bull; Telehealth &amp; Multi-Channel Care</span>
+            <h3 style="margin: 0 0 12px; color: #0f172a; font-size: 1.25rem;">Developed an Online Doctor Consultation App</h3>
+            <p style="color: #334155; font-size: 0.92rem; margin-bottom: 10px;">
+              EquivoraSoftware built a secure consultation app enabling patients to find doctors, schedule appointments, and connect through video, phone, or chat from any device.
+            </p>
+            <ul class="case-study-detail-list">
+              <li><strong>Provider Discovery &amp; Scheduling:</strong> Simplified specialist search, availability browsing, and appointment booking on web and mobile.</li>
+              <li><strong>Three Consultation Modes:</strong> Supported secure video, voice phone, and real-time chat consultations with round-the-clock access.</li>
+            </ul>
+            <div class="case-study-stats">
+              <div class="case-study-stat-box">
+                <div class="case-study-stat-value">24/7</div>
+                <div class="case-study-stat-label">Access to Doctors</div>
+              </div>
+              <div class="case-study-stat-box">
+                <div class="case-study-stat-value">3</div>
+                <div class="case-study-stat-label">Consultation Modes</div>
+              </div>
+            </div>
+          </div>
+          <div class="case-study-footer">
+            <a href="#contact" style="color: #0061ff; font-weight: 700; text-decoration: none; font-size: 0.92rem;">View Case Study &rarr;</a>
+            <span class="case-study-tag">Developed an Online Doctor Consultation App</span>
+          </div>
+        </div>
+
+        <!-- NEW 17. Healthcare - Diabetes Wellness Tracking App -->
+        <div class="case-study-card">
+          <img src="https://images.unsplash.com/photo-1505751172876-fa1923c5c528?auto=format&fit=crop&w=700&q=80" alt="Diabetes Wellness Tracking and Patient Coaching App" class="case-study-img" loading="lazy">
+          <div class="case-study-body">
+            <span class="case-study-metric">Healthcare &bull; Connected Chronic Care App</span>
+            <h3 style="margin: 0 0 12px; color: #0f172a; font-size: 1.25rem;">Built Diabetes Wellness Tracking App</h3>
+            <p style="color: #334155; font-size: 0.92rem; margin-bottom: 10px;">
+              EquivoraSoftware developed a mobile app for diabetic patients to track their daily wellness metrics, access health coaching, and earn rewards through engagement challenges and reminders.
+            </p>
+            <ul class="case-study-detail-list">
+              <li><strong>Daily Metrics &amp; Coaching:</strong> Enabled consistent logging of daily health indicators paired with tailored coaching guidance and reminders.</li>
+              <li><strong>Rewards &amp; Refill Adherence:</strong> Motivated ongoing habit building via challenges and rewards while reducing missed pharmacy visits.</li>
+            </ul>
+            <div class="case-study-stats">
+              <div class="case-study-stat-box">
+                <div class="case-study-stat-value">65%</div>
+                <div class="case-study-stat-label">Increase in Patient Engagement</div>
+              </div>
+              <div class="case-study-stat-box">
+                <div class="case-study-stat-value">35%</div>
+                <div class="case-study-stat-label">Reduction in Missed Pharmacy Visits</div>
+              </div>
+            </div>
+          </div>
+          <div class="case-study-footer">
+            <a href="#contact" style="color: #0061ff; font-weight: 700; text-decoration: none; font-size: 0.92rem;">View Case Study &rarr;</a>
+            <span class="case-study-tag">Built Diabetes Wellness Tracking App</span>
+          </div>
+        </div>
+
+        <!-- NEW 18. EdTech - Cloud School Administration Platform -->
+        <div class="case-study-card">
+          <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=700&q=80" alt="Cloud Student Information System and EdTech Learning Platform" class="case-study-img" loading="lazy">
+          <div class="case-study-body">
+            <span class="case-study-metric">EdTech &bull; Cloud Student Information System</span>
+            <h3 style="margin: 0 0 12px; color: #0f172a; font-size: 1.25rem;">Built Cloud School Administration Platform for Global EdTech Leader</h3>
+            <p style="color: #334155; font-size: 0.92rem; margin-bottom: 10px;">
+              EquivoraSoftware enhanced a leading EdTech company’s Student Information System (SIS) by embedding experts to modernize the platform for the cloud, improve usability, and deliver a more intuitive, feature-rich experience for schools.
+            </p>
+            <ul class="case-study-detail-list">
+              <li><strong>Cloud SIS Modernization:</strong> Embedded engineering specialists to refactor core Student Information System workflows for scalable cloud execution.</li>
+              <li><strong>School Usability &amp; Adoption:</strong> Streamlined administrative interfaces and expanded features to drive faster performance and broader school adoption.</li>
+            </ul>
+            <div class="case-study-stats">
+              <div class="case-study-stat-box">
+                <div class="case-study-stat-value">45%</div>
+                <div class="case-study-stat-label">Faster System Performance</div>
+              </div>
+              <div class="case-study-stat-box">
+                <div class="case-study-stat-value">50%</div>
+                <div class="case-study-stat-label">Increase in User Adoption Rate</div>
+              </div>
+            </div>
+          </div>
+          <div class="case-study-footer">
+            <a href="#contact" style="color: #0061ff; font-weight: 700; text-decoration: none; font-size: 0.92rem;">View Case Study &rarr;</a>
+            <span class="case-study-tag">Built Cloud School Administration Platform for Global EdTech Leader</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tech Stack Section -->
+  <section id="tech-stack" class="tech-stack-bg" style="padding: 80px 0;">
+    <div class="container-n">
+      <div style="text-align: center; margin-bottom: 36px;">
+        <span style="background: rgba(56, 189, 248, 0.15); color: #38bdf8; padding: 6px 16px; border-radius: 20px; font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;">Modern Engineering</span>
+        <h2 class="title-h2" style="color: #fff; margin-top: 12px;">Our Technology Stack</h2>
+        <p style="color: #94a3b8; max-width: 750px; margin: 0 auto; font-size: 1.05rem;">
+          Battle-tested languages, cloud platforms, data pipelines, and AI frameworks we use to deliver resilient, maintainable systems.
+        </p>
+      </div>
+
+      <!-- Interactive Tech Stack Switcher Tabs -->
+      <div class="tech-tabs" role="tablist" aria-label="Technology stack categories">
+        <button type="button" class="tech-tab bg-[#0050D5] text-white font-medium" data-tech-cat="frontend"><i class="fa-solid fa-code" style="margin-right: 6px;"></i>Frontend</button>
+        <button type="button" class="tech-tab bg-[#383838] text-gray-200 font-normal" data-tech-cat="backend"><i class="fa-solid fa-server" style="margin-right: 6px;"></i>Backend</button>
+        <button type="button" class="tech-tab bg-[#383838] text-gray-200 font-normal" data-tech-cat="mobile"><i class="fa-solid fa-mobile-screen-button" style="margin-right: 6px;"></i>Mobile</button>
+        <button type="button" class="tech-tab bg-[#383838] text-gray-200 font-normal" data-tech-cat="data"><i class="fa-solid fa-database" style="margin-right: 6px;"></i>Data</button>
+        <button type="button" class="tech-tab bg-[#383838] text-gray-200 font-normal" data-tech-cat="devops"><i class="fa-solid fa-cloud-arrow-up" style="margin-right: 6px;"></i>DevOps</button>
+        <button type="button" class="tech-tab bg-[#383838] text-gray-200 font-normal" data-tech-cat="ai"><i class="fa-solid fa-brain" style="margin-right: 6px;"></i>AI / ML / Automation</button>
+      </div>
+
+      <!-- Dynamic Tech Grid -->
+      <div id="tech-grid" class="tech-grid tech-grid--interactive" aria-live="polite"></div>
+
+      <div class="tech-grid">
+        <div class="tech-category-card">
+          <h3><i class="fa-solid fa-laptop-code"></i> Frontend &amp; Client Apps</h3>
+          <div class="tech-pills">
+            <span class="tech-pill"><i class="fa-brands fa-html5" style="color: #e34f26;"></i><i class="fa-brands fa-css3-alt" style="color: #264de4;"></i> HTML5 &amp; CSS3</span>
+            <span class="tech-pill"><i class="fa-brands fa-js" style="color: #f7df1e;"></i> JavaScript / TypeScript</span>
+            <span class="tech-pill"><i class="fa-brands fa-react" style="color: #61dafb;"></i> React</span>
+            <span class="tech-pill"><i class="fa-brands fa-bootstrap" style="color: #7952b3;"></i> Bootstrap 5</span>
+            <span class="tech-pill"><i class="fa-solid fa-diagram-project" style="color: #e10098;"></i> GraphQL</span>
+          </div>
+        </div>
+
+        <div class="tech-category-card">
+          <h3><i class="fa-solid fa-gears"></i> Backend, APIs &amp; Data</h3>
+          <div class="tech-pills">
+            <span class="tech-pill"><i class="fa-brands fa-node-js" style="color: #68a063;"></i> Node.js</span>
+            <span class="tech-pill"><i class="fa-brands fa-python" style="color: #3776ab;"></i> Python</span>
+            <span class="tech-pill"><i class="fa-solid fa-database" style="color: #336791;"></i> PostgreSQL</span>
+            <span class="tech-pill"><i class="fa-solid fa-stream" style="color: #38bdf8;"></i> Apache Kafka &amp; Spark</span>
+            <span class="tech-pill"><i class="fa-solid fa-chart-line" style="color: #29b5e8;"></i> Snowflake / PowerBI / Tableau</span>
+          </div>
+        </div>
+
+        <div class="tech-category-card">
+          <h3><i class="fa-solid fa-shield-halved"></i> Cloud, DevOps &amp; Security</h3>
+          <div class="tech-pills">
+            <span class="tech-pill"><i class="fa-brands fa-aws" style="color: #ff9900;"></i> AWS &bull; Azure &bull; GCP</span>
+            <span class="tech-pill"><i class="fa-brands fa-docker" style="color: #2496ed;"></i> Docker &bull; Kubernetes</span>
+            <span class="tech-pill"><i class="fa-solid fa-cubes" style="color: #844fba;"></i> Terraform</span>
+            <span class="tech-pill"><i class="fa-brands fa-github" style="color: #f8fafc;"></i> GitHub Actions CI/CD</span>
+            <span class="tech-pill"><i class="fa-solid fa-user-shield" style="color: #34d399;"></i> Zero-Trust &bull; SOC 2 &bull; HIPAA</span>
+          </div>
+        </div>
+
+        <div class="tech-category-card">
+          <h3><i class="fa-solid fa-brain"></i> AI, ML &amp; Automation</h3>
+          <div class="tech-pills">
+            <span class="tech-pill"><i class="fa-solid fa-robot" style="color: #38bdf8;"></i> LLM &amp; RAG Pipelines</span>
+            <span class="tech-pill"><i class="fa-solid fa-link" style="color: #4ade80;"></i> LangChain</span>
+            <span class="tech-pill"><i class="fa-solid fa-vector-square" style="color: #c084fc;"></i> Vector Databases</span>
+            <span class="tech-pill"><i class="fa-solid fa-wand-magic-sparkles" style="color: #fbbf24;"></i> Predictive Forecasting</span>
+            <span class="tech-pill"><i class="fa-solid fa-microchip" style="color: #fb7185;"></i> Workflow &amp; RPA Automation</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Key Metrics / Stats with Auto-Rolling Odometer (Every 2 Seconds) -->
   <section id="stats" class="stats-bg" style="padding: 80px 0; color: #fff;">
-    <div class="container-n" style="display: flex; justify-content: space-around; flex-wrap: wrap; gap: 32px; text-align: center;">
-      <div>
-        <div style="font-size: 48px; font-weight: 700; color: #38bdf8;">250+</div>
-        <div style="color: #e2e8f0;">Projects Delivered</div>
+    <div class="container-n odometer-grid">
+      <div class="odometer-stat-card">
+        <div
+          class="odometer-display"
+          style="color: #38bdf8;"
+          data-odometer-target="250"
+          data-odometer-decimals="0"
+          data-odometer-suffix="+"
+          aria-label="250+ Projects Delivered"
+        >250+</div>
+        <div class="odometer-label">Projects Delivered</div>
       </div>
-      <div>
-        <div style="font-size: 48px; font-weight: 700; color: #a855f7;">99.9%</div>
-        <div style="color: #e2e8f0;">SLA Uptime Guaranteed</div>
+
+      <div class="odometer-stat-card">
+        <div
+          class="odometer-display"
+          style="color: #a855f7;"
+          data-odometer-target="99.9"
+          data-odometer-decimals="1"
+          data-odometer-suffix="%"
+          aria-label="99.9% SLA Uptime Guaranteed"
+        >99.9%</div>
+        <div class="odometer-label">SLA Uptime Guaranteed</div>
       </div>
-      <div>
-        <div style="font-size: 48px; font-weight: 700; color: #f43f5e;">15+</div>
-        <div style="color: #e2e8f0;">Years Experience</div>
+
+      <div class="odometer-stat-card">
+        <div
+          class="odometer-display"
+          style="color: #f43f5e;"
+          data-odometer-target="15"
+          data-odometer-decimals="0"
+          data-odometer-suffix="+"
+          aria-label="15+ Years Experience"
+        >15+</div>
+        <div class="odometer-label">Years Experience</div>
       </div>
-      <div>
-        <div style="font-size: 48px; font-weight: 700; color: #34d399;">98%</div>
-        <div style="color: #e2e8f0;">Client Retention</div>
+
+      <div class="odometer-stat-card">
+        <div
+          class="odometer-display"
+          style="color: #34d399;"
+          data-odometer-target="98"
+          data-odometer-decimals="0"
+          data-odometer-suffix="%"
+          aria-label="98% Client Retention"
+        >98%</div>
+        <div class="odometer-label">Client Retention</div>
       </div>
     </div>
   </section>
@@ -2048,7 +3364,6 @@
       <!-- Testimonial Cards Grid with Headers and Avatars -->
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 28px; margin-bottom: 40px;">
 
-        <!-- Testimonial Card 1 -->
         <div class="testimonial-card">
           <img src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=600&q=80" alt="FinTech Platform Project" class="testimonial-card-img" loading="lazy">
           <div class="testimonial-card-body">
@@ -2065,7 +3380,6 @@
           </div>
         </div>
 
-        <!-- Testimonial Card 2 -->
         <div class="testimonial-card">
           <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=600&q=80" alt="Cloud Infrastructure Project" class="testimonial-card-img" loading="lazy">
           <div class="testimonial-card-body">
@@ -2082,7 +3396,6 @@
           </div>
         </div>
 
-        <!-- Testimonial Card 3 -->
         <div class="testimonial-card">
           <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=600&q=80" alt="SaaS Development Pod" class="testimonial-card-img" loading="lazy">
           <div class="testimonial-card-body">
@@ -2115,7 +3428,7 @@
     </div>
   </section>
 
-  <!-- Fortune 500 Partners Section (15 Partners Total) -->
+  <!-- Fortune 500 Partners Section -->
   <section id="partners" class="partners-section">
     <div class="container-n">
       <div style="text-align: center; margin-bottom: 40px;">
@@ -2127,66 +3440,55 @@
       </div>
 
       <div class="partners-grid">
-        <!-- Partner 1: Microsoft -->
         <div class="partner-card">
           <img src="https://upload.wikimedia.org/wikipedia/commons/9/96/Microsoft_logo_%282012%29.svg" alt="Microsoft Logo">
           <p class="partner-name" style="color: #00a4ef;"></p>
         </div>
 
-        <!-- Partner 2: Amazon -->
         <div class="partner-card">
           <img src="https://upload.wikimedia.org/wikipedia/commons/a/a9/Amazon_logo.svg" alt="Amazon Logo">
           <p class="partner-name" style="color: #ff9900;"></p>
         </div>
 
-        <!-- Partner 3: Google Cloud -->
         <div class="partner-card">
           <img src="https://upload.wikimedia.org/wikipedia/commons/2/2f/Google_2015_logo.svg" alt="Google Logo">
           <p class="partner-name" style="color: #4285f4;"></p>
         </div>
 
-        <!-- Partner 4: IBM -->
         <div class="partner-card">
           <img src="https://upload.wikimedia.org/wikipedia/commons/5/51/IBM_logo.svg" alt="IBM Logo">
           <p class="partner-name" style="color: #0530ad;"></p>
         </div>
 
-        <!-- Partner 6: Cisco -->
         <div class="partner-card">
           <img src="https://upload.wikimedia.org/wikipedia/commons/0/08/Cisco_logo_blue_2016.svg" alt="Cisco Logo">
           <p class="partner-name" style="color: #1ba0d7;"></p>
         </div>
 
-        <!-- Partner 7: Oracle -->
         <div class="partner-card">
           <img src="https://upload.wikimedia.org/wikipedia/commons/5/50/Oracle_logo.svg" alt="Oracle Logo">
           <p class="partner-name" style="color: #f80000;"></p>
         </div>
 
-        <!-- Partner 8: Salesforce -->
         <div class="partner-card">
           <img src="https://upload.wikimedia.org/wikipedia/commons/f/f9/Salesforce.com_logo.svg" alt="Salesforce Logo">
           <p class="partner-name" style="color: #00a1e0;"></p>
         </div>
 
-        <!-- Partner 9: HP -->
         <div class="partner-card">
           <img src="https://upload.wikimedia.org/wikipedia/commons/a/ad/HP_logo_2012.svg" alt="HP Logo">
           <p class="partner-name" style="color: #0096d6;"></p>
         </div>
 
-        <!-- Partner 10: Dell -->
         <div class="partner-card">
           <img src="https://upload.wikimedia.org/wikipedia/commons/1/18/Dell_logo_2016.svg" alt="Dell Logo">
           <p class="partner-name" style="color: #007db8;"></p>
         </div>
 
-        <!-- Partner 12: Apple (New) -->
         <div class="partner-card">
           <img src="https://upload.wikimedia.org/wikipedia/commons/f/fa/Apple_logo_black.svg" alt="Apple Logo" style="filter: invert(1);">
           <p class="partner-name" style="color: #f5f5f7;"></p>
         </div>
-
       </div>
     </div>
   </section>
@@ -2234,10 +3536,18 @@
   <section id="contact" class="contact-bg" style="padding: 80px 0;">
     <div class="container-n" style="max-width: 640px;">
       <h2 class="title-h2" style="text-align: center; color: #1e1b4b;">Start Your Transformation</h2>
-      <form style="display: flex; flex-direction: column; gap: 16px; background: rgba(255, 255, 255, 0.95); padding: 32px; border-radius: 12px; border: 1px solid #cbd5e1; box-shadow: 0 10px 25px rgba(0,0,0,0.05);" onsubmit="event.preventDefault(); alert('Message sent successfully!');">
-        <input type="text" placeholder="Full Name" required style="padding: 14px; border-radius: 8px; border: 1px solid #ccc; font-size: 1rem; width: 100%;">
-        <input type="email" placeholder="Work Email" required style="padding: 14px; border-radius: 8px; border: 1px solid #ccc; font-size: 1rem; width: 100%;">
-        <textarea rows="4" placeholder="Tell us about your project requirements..." required style="padding: 14px; border-radius: 8px; border: 1px solid #ccc; font-size: 1rem; width: 100%;"></textarea>
+      <form id="consultation-form" style="display: flex; flex-direction: column; gap: 16px; background: rgba(255, 255, 255, 0.95); padding: 32px; border-radius: 12px; border: 1px solid #cbd5e1; box-shadow: 0 10px 25px rgba(0,0,0,0.05);">
+        <input id="name" type="text" placeholder="Full Name" required style="padding: 14px; border-radius: 8px; border: 1px solid #ccc; font-size: 1rem; width: 100%;">
+        <input id="email" type="email" placeholder="Work Email" required style="padding: 14px; border-radius: 8px; border: 1px solid #ccc; font-size: 1rem; width: 100%;">
+        <div>
+          <textarea id="description" rows="4" maxlength="1000" placeholder="Tell us about your project requirements..." required style="padding: 14px; border-radius: 8px; border: 1px solid #ccc; font-size: 1rem; width: 100%;"></textarea>
+          <div id="char-count" style="font-size: 0.85rem; color: #475569; text-align: right; margin-top: 4px;">0/1000 characters</div>
+        </div>
+        <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+          <label id="captcha-question" for="captcha-input" style="font-weight: 700; color: #1e1b4b; font-size: 1rem;"></label>
+          <input id="captcha-input" type="number" placeholder="Answer" style="padding: 12px 14px; border-radius: 8px; border: 1px solid #ccc; font-size: 1rem; max-width: 140px;">
+        </div>
+        <div id="form-feedback" aria-live="polite"></div>
         <button type="submit" class="btn-n btn-n--black" style="justify-content: center; width: 100%; padding: 16px; background: linear-gradient(135deg, #0061ff, #4f46e5);">Send Message</button>
       </form>
     </div>
@@ -2255,6 +3565,8 @@
           <li><a href="#about"><i class="fa-solid fa-chevron-right" style="font-size: 0.7rem; color: #38bdf8;"></i> About EquivoraSoftware</a></li>
           <li><a href="#services"><i class="fa-solid fa-chevron-right" style="font-size: 0.7rem; color: #38bdf8;"></i> IT &amp; Software Services</a></li>
           <li><a href="#portfolio"><i class="fa-solid fa-chevron-right" style="font-size: 0.7rem; color: #38bdf8;"></i> Solution Showcase</a></li>
+          <li><a href="#case-studies"><i class="fa-solid fa-chevron-right" style="font-size: 0.7rem; color: #38bdf8;"></i> Case Studies</a></li>
+          <li><a href="#tech-stack"><i class="fa-solid fa-chevron-right" style="font-size: 0.7rem; color: #38bdf8;"></i> Tech Stack</a></li>
           <li><a href="#stats"><i class="fa-solid fa-chevron-right" style="font-size: 0.7rem; color: #38bdf8;"></i> Impact &amp; Metrics</a></li>
           <li><a href="#partners"><i class="fa-solid fa-chevron-right" style="font-size: 0.7rem; color: #38bdf8;"></i> Technology Ecosystem</a></li>
           <li><a href="#faq"><i class="fa-solid fa-chevron-right" style="font-size: 0.7rem; color: #38bdf8;"></i> Frequently Asked Questions</a></li>
@@ -2306,6 +3618,11 @@
           <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram"><i class="fa-brands fa-instagram" style="color: #e1306c;"></i></a>
           <a href="https://pinterest.com" target="_blank" rel="noopener noreferrer" aria-label="Pinterest" title="Pinterest"><i class="fa-brands fa-pinterest" style="color: #e60023;"></i></a>
         </div>
+        <form id="newsletter-form" style="margin-top: 16px; display: flex; gap: 8px; flex-wrap: wrap;">
+          <input type="email" placeholder="Work email for updates" required style="padding: 8px 12px; border-radius: 6px; border: 1px solid rgba(148, 163, 184, 0.35); background: rgba(15, 23, 42, 0.85); color: #f8fafc; font-size: 0.85rem; flex: 1 1 160px;">
+          <button type="submit" style="padding: 8px 14px; border-radius: 6px; border: none; background: #0050D5; color: #fff; font-size: 0.85rem; font-weight: 600; cursor: pointer;">Subscribe</button>
+        </form>
+        <div id="newsletter-msg" style="margin-top: 8px; font-size: 0.82rem; color: #38bdf8;" aria-live="polite"></div>
       </div>
     </div>
 
@@ -2318,6 +3635,129 @@
 
 <script>
   document.addEventListener("DOMContentLoaded", () => {
+    // Fallback image handler to prevent broken image icons across cards
+    const fallbackImgUrl = "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=700&q=80";
+    document.querySelectorAll("img").forEach((img) => {
+      img.addEventListener("error", () => {
+        if (img.dataset.fallbackApplied) return;
+        img.dataset.fallbackApplied = "1";
+        if (!img.src.includes("logo3.png") && !img.src.includes("wikimedia.org")) {
+          img.src = fallbackImgUrl;
+        }
+      });
+    });
+
+    // Odometer Auto-Rolling Engine (Every 2 Seconds)
+    class OdometerCounter {
+      constructor(el) {
+        this.el = el;
+        this.target = parseFloat(el.dataset.odometerTarget) || 0;
+        this.decimals = parseInt(el.dataset.odometerDecimals, 10) || 0;
+        this.prefix = el.dataset.odometerPrefix || "";
+        this.suffix = el.dataset.odometerSuffix || "";
+        this.reels = [];
+        this.rollCycle = 0;
+        this.build();
+      }
+
+      formatValue(val) {
+        return Number(val).toFixed(this.decimals);
+      }
+
+      build() {
+        const formattedTarget = this.formatValue(this.target);
+        this.el.textContent = "";
+        this.reels = [];
+
+        if (this.prefix) {
+          const prefixEl = document.createElement("span");
+          prefixEl.className = "odometer-prefix";
+          prefixEl.textContent = this.prefix;
+          this.el.appendChild(prefixEl);
+        }
+
+        for (const char of formattedTarget) {
+          if (/\d/.test(char)) {
+            const viewport = document.createElement("span");
+            viewport.className = "odometer-digit-viewport";
+
+            const reel = document.createElement("div");
+            reel.className = "odometer-digit-reel";
+
+            const digits = [
+              0, 1, 2, 3, 4, 5, 6, 7, 8, 9,
+              0, 1, 2, 3, 4, 5, 6, 7, 8, 9,
+              0
+            ];
+
+            digits.forEach((d) => {
+              const item = document.createElement("span");
+              item.textContent = d;
+              reel.appendChild(item);
+            });
+
+            viewport.appendChild(reel);
+            this.el.appendChild(viewport);
+            this.reels.push(reel);
+          } else {
+            const sep = document.createElement("span");
+            sep.className = "odometer-separator";
+            sep.textContent = char;
+            this.el.appendChild(sep);
+          }
+        }
+
+        if (this.suffix) {
+          const suffixEl = document.createElement("span");
+          suffixEl.className = "odometer-suffix";
+          suffixEl.textContent = this.suffix;
+          this.el.appendChild(suffixEl);
+        }
+      }
+
+      rollTo(numericValue, extraSpins = 0) {
+        const formatted = this.formatValue(numericValue);
+        let reelIndex = 0;
+
+        for (const char of formatted) {
+          if (/\d/.test(char) && this.reels[reelIndex]) {
+            const digit = parseInt(char, 10);
+            const targetPosition = digit + (extraSpins % 2) * 10;
+            const translatePercent = (targetPosition / 21) * 100;
+            this.reels[reelIndex].style.transform = `translateY(-${translatePercent}%)`;
+            reelIndex++;
+          }
+        }
+      }
+
+      triggerAutoRoll() {
+        this.rollCycle += 1;
+        if (this.rollCycle % 2 === 1) {
+          const step = this.decimals > 0 ? 0.1 : 1;
+          const nudgeVal = Math.max(0, this.target - step);
+          this.rollTo(nudgeVal, 1);
+          setTimeout(() => {
+            this.rollTo(this.target, 0);
+          }, 550);
+        } else {
+          this.rollTo(this.target, 1);
+        }
+      }
+    }
+
+    const odometerEls = document.querySelectorAll("[data-odometer-target]");
+    const odometers = Array.from(odometerEls).map((el) => new OdometerCounter(el));
+
+    requestAnimationFrame(() => {
+      odometers.forEach((odo) => odo.rollTo(odo.target, 1));
+    });
+
+    setInterval(() => {
+      if (!document.hidden) {
+        odometers.forEach((odo) => odo.triggerAutoRoll());
+      }
+    }, 2000);
+
     // Hero Carousel Logic
     const slides = document.querySelectorAll(".hero-slide");
     const dotsContainer = document.getElementById("sliderDots");
@@ -2378,6 +3818,19 @@
       });
     });
 
+    // Explore Details Drawer Toggle
+    const exploreButtons = document.querySelectorAll(".service-card .explore-details-btn");
+    exploreButtons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        const card = btn.closest(".service-card");
+        const drawer = card.querySelector(".service-details-drawer");
+        if (!drawer) return;
+        const isOpen = drawer.style.display === "block";
+        drawer.style.display = isOpen ? "none" : "block";
+        btn.innerHTML = isOpen ? "Explore Details &rarr;" : "Hide Details &uarr;";
+      });
+    });
+
     // FAQ Accordion Toggle
     const faqHeaders = document.querySelectorAll(".faq-header");
     faqHeaders.forEach(header => {
@@ -2427,15 +3880,162 @@
       });
     }
 
-    // Contact Form Submission Feedback
-    const contactForm = document.getElementById("contactForm");
-    if (contactForm) {
-      contactForm.addEventListener("submit", (e) => {
-        e.preventDefault();
-        alert("Message sent successfully!");
-        contactForm.reset();
-      });
+    // Tech stack switcher with icons for every tool & technology
+    const techIcons = {
+      'HTML5': { icon: 'fa-brands fa-html5', color: '#e34f26' },
+      'CSS3': { icon: 'fa-brands fa-css3-alt', color: '#264de4' },
+      'JavaScript': { icon: 'fa-brands fa-js', color: '#f7df1e' },
+      'TypeScript': { icon: 'fa-solid fa-code', color: '#3178c6' },
+      'React': { icon: 'fa-brands fa-react', color: '#61dafb' },
+      'Next.js': { icon: 'fa-solid fa-bolt', color: '#f8fafc' },
+      'Vue.js': { icon: 'fa-brands fa-vuejs', color: '#42b883' },
+      'Angular': { icon: 'fa-brands fa-angular', color: '#dd0031' },
+      'Bootstrap 5': { icon: 'fa-brands fa-bootstrap', color: '#7952b3' },
+      'Tailwind CSS': { icon: 'fa-solid fa-wind', color: '#38bdf8' },
+      'Node.js': { icon: 'fa-brands fa-node-js', color: '#68a063' },
+      'Python': { icon: 'fa-brands fa-python', color: '#3776ab' },
+      '.NET': { icon: 'fa-solid fa-layer-group', color: '#a855f7' },
+      'Java': { icon: 'fa-brands fa-java', color: '#f89820' },
+      'Go': { icon: 'fa-solid fa-terminal', color: '#00add8' },
+      'PHP': { icon: 'fa-brands fa-php', color: '#8892be' },
+      'REST APIs': { icon: 'fa-solid fa-plug', color: '#34d399' },
+      'GraphQL': { icon: 'fa-solid fa-diagram-project', color: '#e10098' },
+      'PostgreSQL': { icon: 'fa-solid fa-database', color: '#336791' },
+      'Apache Kafka & Spark': { icon: 'fa-solid fa-stream', color: '#38bdf8' },
+      'Snowflake / PowerBI / Tableau': { icon: 'fa-solid fa-chart-line', color: '#29b5e8' },
+      'React Native': { icon: 'fa-brands fa-react', color: '#61dafb' },
+      'Flutter': { icon: 'fa-solid fa-mobile-screen', color: '#02569b' },
+      'iOS': { icon: 'fa-brands fa-apple', color: '#f8fafc' },
+      'Android': { icon: 'fa-brands fa-android', color: '#3ddc84' },
+      'PWA': { icon: 'fa-solid fa-globe', color: '#38bdf8' },
+      'MySQL': { icon: 'fa-solid fa-database', color: '#4479a1' },
+      'MongoDB': { icon: 'fa-solid fa-leaf', color: '#47a248' },
+      'Redis': { icon: 'fa-solid fa-bolt-lightning', color: '#dc382d' },
+      'Amazon RDS': { icon: 'fa-brands fa-aws', color: '#ff9900' },
+      'Azure SQL': { icon: 'fa-solid fa-cloud', color: '#0078d4' },
+      'Snowflake': { icon: 'fa-solid fa-snowflake', color: '#29b5e8' },
+      'Apache Spark': { icon: 'fa-solid fa-fire', color: '#e25a1c' },
+      'Docker': { icon: 'fa-brands fa-docker', color: '#2496ed' },
+      'Kubernetes': { icon: 'fa-solid fa-dharmachakra', color: '#326ce5' },
+      'GitHub Actions': { icon: 'fa-brands fa-github', color: '#f8fafc' },
+      'Terraform': { icon: 'fa-solid fa-cubes', color: '#844fba' },
+      'Azure DevOps': { icon: 'fa-solid fa-infinity', color: '#0078d4' },
+      'AWS': { icon: 'fa-brands fa-aws', color: '#ff9900' },
+      'Microsoft Azure': { icon: 'fa-brands fa-microsoft', color: '#00a4ef' },
+      'Nginx': { icon: 'fa-solid fa-server', color: '#009639' },
+      'Zero-Trust': { icon: 'fa-solid fa-lock', color: '#34d399' },
+      'SOC 2': { icon: 'fa-solid fa-file-shield', color: '#38bdf8' },
+      'HIPAA': { icon: 'fa-solid fa-notes-medical', color: '#fb7185' },
+      'LLM & RAG Pipelines': { icon: 'fa-solid fa-robot', color: '#38bdf8' },
+      'LangChain': { icon: 'fa-solid fa-link', color: '#4ade80' },
+      'Vector Databases': { icon: 'fa-solid fa-vector-square', color: '#c084fc' },
+      'Predictive Forecasting': { icon: 'fa-solid fa-wand-magic-sparkles', color: '#fbbf24' },
+      'Workflow & RPA Automation': { icon: 'fa-solid fa-microchip', color: '#fb7185' }
+    };
+
+    const techStacks = {
+      frontend: ['HTML5', 'CSS3', 'JavaScript', 'TypeScript', 'React', 'Next.js', 'Vue.js', 'Angular', 'Bootstrap 5', 'Tailwind CSS'],
+      backend: ['Node.js', 'Python', '.NET', 'Java', 'Go', 'PHP', 'REST APIs', 'GraphQL', 'PostgreSQL', 'Apache Kafka & Spark', 'Snowflake / PowerBI / Tableau'],
+      mobile: ['React Native', 'Flutter', 'iOS', 'Android', 'PWA'],
+      data: ['PostgreSQL', 'MySQL', 'MongoDB', 'Redis', 'Amazon RDS', 'Azure SQL', 'Snowflake', 'Apache Spark'],
+      devops: ['Docker', 'Kubernetes', 'GitHub Actions', 'Terraform', 'Azure DevOps', 'AWS', 'Microsoft Azure', 'Nginx', 'Zero-Trust', 'SOC 2', 'HIPAA'],
+      ai: ['LLM & RAG Pipelines', 'LangChain', 'Vector Databases', 'Predictive Forecasting', 'Workflow & RPA Automation'],
+    };
+
+    const techGrid = document.getElementById('tech-grid');
+    function renderTech(cat) {
+      if (!techGrid) return;
+      const items = techStacks[cat] || techStacks.frontend;
+      techGrid.innerHTML = items
+        .map((name) => {
+          const meta = techIcons[name] || { icon: 'fa-solid fa-microchip', color: '#38bdf8' };
+          return `
+            <div class="tech-tile">
+              <div class="tech-tile-icon" aria-hidden="true">
+                <i class="${meta.icon}" style="color: ${meta.color};"></i>
+              </div>
+              <p class="tech-tile-name">${name}</p>
+            </div>
+          `;
+        })
+        .join('');
     }
+    renderTech('frontend');
+
+    document.querySelectorAll('.tech-tab').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const cat = btn.getAttribute('data-tech-cat');
+        document.querySelectorAll('.tech-tab').forEach((t) => {
+          t.classList.remove('bg-[#0050D5]', 'text-white', 'font-medium');
+          t.classList.add('bg-[#383838]', 'text-gray-200', 'font-normal');
+        });
+        btn.classList.remove('bg-[#383838]', 'text-gray-200', 'font-normal');
+        btn.classList.add('bg-[#0050D5]', 'text-white', 'font-medium');
+        renderTech(cat);
+      });
+    });
+
+    // Form character count & simple verification check
+    const descInput = document.getElementById('description');
+    const charCount = document.getElementById('char-count');
+    descInput?.addEventListener('input', () => {
+      if (charCount) charCount.textContent = `${descInput.value.length}/1000 characters`;
+    });
+
+    let expectedSum = 0;
+    const captchaLabel = document.getElementById('captcha-question');
+    function generateCaptcha() {
+      const a = Math.floor(Math.random() * 6) + 2;
+      const b = Math.floor(Math.random() * 6) + 1;
+      expectedSum = a + b;
+      if (captchaLabel) captchaLabel.textContent = `${a} + ${b} =`;
+    }
+    generateCaptcha();
+
+    const consultForm = document.getElementById('consultation-form');
+    const feedbackEl = document.getElementById('form-feedback');
+    consultForm?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const nameVal = document.getElementById('name')?.value.trim();
+      const emailVal = document.getElementById('email')?.value.trim();
+      const captchaVal = Number(document.getElementById('captcha-input')?.value.trim());
+
+      if (!nameVal || !emailVal) {
+        if (feedbackEl) {
+          feedbackEl.className = 'text-sm font-medium text-red-600';
+          feedbackEl.style.color = '#dc2626';
+          feedbackEl.style.fontWeight = '600';
+          feedbackEl.textContent = 'Please enter your name and work email.';
+        }
+        return;
+      }
+      if (captchaVal !== expectedSum) {
+        if (feedbackEl) {
+          feedbackEl.className = 'text-sm font-medium text-red-600';
+          feedbackEl.style.color = '#dc2626';
+          feedbackEl.style.fontWeight = '600';
+          feedbackEl.textContent = 'Please solve the quick math check correctly.';
+        }
+        return;
+      }
+
+      if (feedbackEl) {
+        feedbackEl.className = 'text-sm font-semibold text-emerald-700';
+        feedbackEl.style.color = '#047857';
+        feedbackEl.style.fontWeight = '600';
+        feedbackEl.textContent = 'Inquiry validated! Connect this form handler to your email or API endpoint for live submissions.';
+      }
+      consultForm.reset();
+      generateCaptcha();
+      if (charCount) charCount.textContent = '0/1000 characters';
+    });
+
+    document.getElementById('newsletter-form')?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const msg = document.getElementById('newsletter-msg');
+      if (msg) msg.textContent = 'Subscribed (connect to your mailing list endpoint to save signups).';
+      e.target.reset();
+    });
   });
 </script>
 </body>
