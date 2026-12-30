@@ -248,15 +248,39 @@
       color: #ffffff;
     }
 
-    .mobile-menu-toggle {
-      display: none;
-      background: none;
-      border: none;
-      color: #f8fafc;
-      font-size: 1.35rem;
-      cursor: pointer;
-      padding: 6px 8px;
+    /* Accessible navigation dropdowns and responsive hamburger menu */
+    .nav-links > li { position: relative; }
+    .nav-links .nav-dropdown-toggle {
+      appearance: none; background: transparent; border: 0; color: #f8fafc;
+      font: inherit; font-size: 13px; font-weight: 500; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 7px; padding: 9px 3px;
+      white-space: nowrap; transition: color .2s ease;
     }
+    .nav-links .nav-dropdown-toggle:hover,
+    .nav-links .nav-dropdown-toggle[aria-expanded="true"] { color: #38bdf8; }
+    .nav-dropdown-toggle .dropdown-chevron { font-size: 10px; transition: transform .2s ease; }
+    .nav-dropdown-toggle[aria-expanded="true"] .dropdown-chevron { transform: rotate(180deg); }
+    .nav-submenu {
+      display: none; position: absolute; top: 100%; left: 0; z-index: 120;
+      min-width: 205px; margin: 0; padding: 8px; list-style: none;
+      background: #111c32; border: 1px solid rgba(148,163,184,.25); border-radius: 10px;
+      box-shadow: 0 14px 32px rgba(0,0,0,.28);
+    }
+    .nav-dropdown.open > .nav-submenu,
+    .nav-dropdown:focus-within > .nav-submenu { display: block; }
+    /* Keep the pointer path continuous between each trigger and its submenu. */
+    .nav-dropdown::after { content: ""; display: none; position: absolute; left: 0; right: 0; top: 100%; height: 10px; }
+    .nav-dropdown:hover::after, .nav-dropdown.open::after { display: block; }
+    .nav-dropdown > .nav-submenu { margin-top: 8px; }
+    .nav-submenu a { display: block; padding: 9px 12px; border-radius: 6px; color: #e2e8f0; font-size: 13px; text-decoration: none; }
+    .nav-submenu a:hover, .nav-submenu a:focus { background: rgba(56,189,248,.12); color: #38bdf8; }
+    .mobile-menu-toggle {
+      display: none; background: none; border: 1px solid rgba(255,255,255,.22);
+      border-radius: 8px; color: #f8fafc; font-size: 1.35rem; cursor: pointer;
+      padding: 8px 11px; line-height: 1;
+    }
+    .mobile-menu-toggle:focus-visible, .nav-dropdown-toggle:focus-visible,
+    .nav-links a:focus-visible { outline: 2px solid #38bdf8; outline-offset: 3px; }
 
     @media (max-width: 1120px) {
       .mobile-menu-toggle { display: inline-flex; align-items: center; justify-content: center; }
@@ -273,9 +297,7 @@
         overflow: hidden;
         transition: max-height 0.35s ease-in-out;
       }
-      .nav-container.active {
-        max-height: 620px;
-      }
+      .nav-container.active { max-height: min(82vh, 900px); overflow-y: auto; }
       .nav-links {
         flex-direction: column;
         align-items: flex-start;
@@ -284,8 +306,18 @@
         gap: 10px;
       }
       .nav-links li { width: 100%; }
-      .nav-links a { display: block; width: 100%; font-size: 15px; padding: 6px 0; }
+      .nav-links a { display: block; width: 100%; font-size: 15px; padding: 8px 0; }
+      .nav-links .nav-dropdown-toggle { width: 100%; justify-content: space-between; font-size: 15px; padding: 9px 0; }
+      .nav-submenu { position: static; min-width: 0; margin: 2px 0 8px; padding: 5px 8px; box-shadow: none; background: rgba(2,6,23,.35); }
+      .nav-submenu a { padding: 9px 12px; }
       .nav-links a.nav-cta-btn { display: inline-flex; width: auto; padding: 10px 18px; margin-top: 4px; margin-left: 0; }
+    }
+    @media (min-width: 1121px) {
+      .nav-dropdown:hover > .nav-submenu { display: block; }
+    }
+    @media (max-width: 1120px) {
+      .nav-dropdown > .nav-submenu { margin-top: 2px; }
+      .nav-dropdown::after { display: none !important; }
     }
 
     /* Hero Section & Compact Slide Deck */
@@ -1199,17 +1231,40 @@
     </a>
 
 
-    <nav class="nav-container" id="navContainer">
+    <button class="mobile-menu-toggle" id="mobileMenuToggle" type="button"
+            aria-label="Open navigation menu" aria-controls="navContainer" aria-expanded="false">
+      <i class="fa-solid fa-bars" aria-hidden="true"></i>
+    </button>
+
+    <nav class="nav-container" id="navContainer" aria-label="Main navigation">
       <ul class="nav-links">
-        <li><a href="#">Home</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a href="#services">Services</a></li>
-        <li><a href="#portfolio">Showcase</a></li>
-        <li><a href="#case-studies">Case Studies</a></li>
-        <li><a href="#tech-stack">Tech Stack</a></li>
-        <li><a href="#stats">Impact</a></li>
-        <li><a href="#partners">Partners</a></li>
-        <li><a href="#faq">FAQ</a></li>
+        <li class="nav-dropdown"><button class="nav-dropdown-toggle" type="button" aria-expanded="false" aria-label="Home menu">Home <i class="fa-solid fa-chevron-down dropdown-chevron" aria-hidden="true"></i></button>
+          <ul class="nav-submenu"><li><a href="#">Home overview</a></li><li><a href="#services">Explore solutions</a></li><li><a href="#contact">Request a consultation</a></li></ul>
+        </li>
+        <li class="nav-dropdown"><button class="nav-dropdown-toggle" type="button" aria-expanded="false">About <i class="fa-solid fa-chevron-down dropdown-chevron" aria-hidden="true"></i></button>
+          <ul class="nav-submenu"><li><a href="#about">Company overview</a></li><li><a href="#testimonials">Client testimonials</a></li><li><a href="#partners">Our partners</a></li></ul>
+        </li>
+        <li class="nav-dropdown"><button class="nav-dropdown-toggle" type="button" aria-expanded="false">Services <i class="fa-solid fa-chevron-down dropdown-chevron" aria-hidden="true"></i></button>
+          <ul class="nav-submenu"><li><a href="#services">All services</a></li><li><a href="#tech-stack">Technology capabilities</a></li><li><a href="#contact">Discuss your requirements</a></li></ul>
+        </li>
+        <li class="nav-dropdown"><button class="nav-dropdown-toggle" type="button" aria-expanded="false">Showcase <i class="fa-solid fa-chevron-down dropdown-chevron" aria-hidden="true"></i></button>
+          <ul class="nav-submenu"><li><a href="#portfolio">Featured work</a></li><li><a href="#case-studies">Case studies</a></li></ul>
+        </li>
+        <li class="nav-dropdown"><button class="nav-dropdown-toggle" type="button" aria-expanded="false">Case Studies <i class="fa-solid fa-chevron-down dropdown-chevron" aria-hidden="true"></i></button>
+          <ul class="nav-submenu"><li><a href="#case-studies">All case studies</a></li><li><a href="#portfolio">Project showcase</a></li></ul>
+        </li>
+        <li class="nav-dropdown"><button class="nav-dropdown-toggle" type="button" aria-expanded="false">Tech Stack <i class="fa-solid fa-chevron-down dropdown-chevron" aria-hidden="true"></i></button>
+          <ul class="nav-submenu"><li><a href="#tech-stack">Technology overview</a></li><li><a href="#services">Related services</a></li></ul>
+        </li>
+        <li class="nav-dropdown"><button class="nav-dropdown-toggle" type="button" aria-expanded="false">Impact <i class="fa-solid fa-chevron-down dropdown-chevron" aria-hidden="true"></i></button>
+          <ul class="nav-submenu"><li><a href="#stats">Our impact</a></li><li><a href="#testimonials">Client feedback</a></li><li><a href="#case-studies">Results in action</a></li></ul>
+        </li>
+        <li class="nav-dropdown"><button class="nav-dropdown-toggle" type="button" aria-expanded="false">Partners <i class="fa-solid fa-chevron-down dropdown-chevron" aria-hidden="true"></i></button>
+          <ul class="nav-submenu"><li><a href="#partners">Technology partners</a></li><li><a href="#tech-stack">Technology stack</a></li></ul>
+        </li>
+        <li class="nav-dropdown"><button class="nav-dropdown-toggle" type="button" aria-expanded="false">FAQ <i class="fa-solid fa-chevron-down dropdown-chevron" aria-hidden="true"></i></button>
+          <ul class="nav-submenu"><li><a href="#faq">Frequently asked questions</a></li><li><a href="#contact">Ask us a question</a></li></ul>
+        </li>
         <li><a href="#contact" class="btn-n nav-cta-btn">Contact Us</a></li>
       </ul>
     </nav>
@@ -3848,35 +3903,82 @@
       });
     });
 
-    // Mobile Hamburger Menu Toggle
+    // Responsive hamburger menu and accessible dropdown navigation
     const mobileMenuToggle = document.getElementById("mobileMenuToggle");
     const navContainer = document.getElementById("navContainer");
+    const navDropdowns = navContainer ? Array.from(navContainer.querySelectorAll(".nav-dropdown")) : [];
+
+    const closeDropdowns = (except = null) => {
+      navDropdowns.forEach(item => {
+        if (item !== except) {
+          item.classList.remove("open");
+          const button = item.querySelector(":scope > .nav-dropdown-toggle");
+          if (button) button.setAttribute("aria-expanded", "false");
+        }
+      });
+    };
+
+    const closeMobileMenu = () => {
+      if (!mobileMenuToggle || !navContainer) return;
+      navContainer.classList.remove("active");
+      mobileMenuToggle.setAttribute("aria-expanded", "false");
+      mobileMenuToggle.setAttribute("aria-label", "Open navigation menu");
+      const icon = mobileMenuToggle.querySelector("i");
+      if (icon) { icon.classList.remove("fa-xmark"); icon.classList.add("fa-bars"); }
+    };
 
     if (mobileMenuToggle && navContainer) {
       mobileMenuToggle.addEventListener("click", () => {
-        navContainer.classList.toggle("active");
+        const isOpen = navContainer.classList.toggle("active");
+        mobileMenuToggle.setAttribute("aria-expanded", String(isOpen));
+        mobileMenuToggle.setAttribute("aria-label", isOpen ? "Close navigation menu" : "Open navigation menu");
         const icon = mobileMenuToggle.querySelector("i");
         if (icon) {
-          if (navContainer.classList.contains("active")) {
-            icon.classList.remove("fa-bars");
-            icon.classList.add("fa-xmark");
-          } else {
-            icon.classList.remove("fa-xmark");
-            icon.classList.add("fa-bars");
-          }
+          icon.classList.toggle("fa-bars", !isOpen);
+          icon.classList.toggle("fa-xmark", isOpen);
+        }
+        if (!isOpen) closeDropdowns();
+      });
+
+      // Every top-level tab, including Home, is a real button so it works on touch and desktop.
+      navDropdowns.forEach(dropdown => {
+        const trigger = dropdown.querySelector(":scope > .nav-dropdown-toggle");
+        if (!trigger) return;
+        trigger.addEventListener("click", event => {
+          event.preventDefault();
+          event.stopPropagation();
+          const willOpen = !dropdown.classList.contains("open");
+          closeDropdowns(dropdown);
+          dropdown.classList.toggle("open", willOpen);
+          trigger.setAttribute("aria-expanded", String(willOpen));
+        });
+      });
+
+      navContainer.querySelectorAll(".nav-submenu a, .nav-links > li > a").forEach(link => {
+        link.addEventListener("click", () => {
+          closeDropdowns();
+          closeMobileMenu();
+        });
+      });
+
+      document.addEventListener("click", event => {
+        if (!navContainer.contains(event.target) && !mobileMenuToggle.contains(event.target)) {
+          closeDropdowns();
+          closeMobileMenu();
         }
       });
 
-      const navLinksItems = navContainer.querySelectorAll(".nav-links a");
-      navLinksItems.forEach(link => {
-        link.addEventListener("click", () => {
-          navContainer.classList.remove("active");
-          const icon = mobileMenuToggle.querySelector("i");
-          if (icon) {
-            icon.classList.remove("fa-xmark");
-            icon.classList.add("fa-bars");
-          }
-        });
+      document.addEventListener("keydown", event => {
+        if (event.key === "Escape") {
+          closeDropdowns();
+          closeMobileMenu();
+          mobileMenuToggle.focus();
+        }
+      });
+
+      window.addEventListener("resize", () => {
+        if (window.innerWidth > 1120) closeMobileMenu();
+        closeDropdowns();
       });
     }
 
